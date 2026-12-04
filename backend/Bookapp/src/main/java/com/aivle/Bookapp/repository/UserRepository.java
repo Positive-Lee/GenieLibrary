@@ -1,4 +1,4 @@
 package com.aivle.Bookapp.repository;
 
-public class UserRepository {
+public interface UserRepository {
 }
