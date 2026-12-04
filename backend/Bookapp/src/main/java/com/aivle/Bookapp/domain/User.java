@@ -1,5 +1,6 @@
 package com.aivle.Bookapp.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -8,6 +9,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "users")
 @Getter
@@ -15,24 +18,42 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class User {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @Column(nullable = false, unique = true)
     @NotBlank(message = "이메일은 필수입니다.")
     @Email(message = "이메일 형식이 아닙니다.")
     private String email;
+
     @Column(nullable = false, length = 50)
     @NotBlank(message = "비밀번호는 필수입니다.")
     private String pw;
+
     @Column(nullable = false, length = 50)
     @NotBlank(message = "이름은 필수입니다.")
     private String name;
+
     @Column(nullable = false, length = 50)
     @NotBlank(message = "닉네임은 필수입니다.")
     private String nickname;
-    @Column(nullable = false)
-    private String createdAt;
-    @Column(nullable = false)
-    private String updatedAt;
+
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private LocalDateTime createdAt;
+
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    public void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = createdAt;
+    }
+
+    @PreUpdate
+    public void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 }
