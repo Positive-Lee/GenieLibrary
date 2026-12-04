@@ -1,4 +1,4 @@
-package com.ailve.Bookapp;
+package com.aivle.Bookapp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
