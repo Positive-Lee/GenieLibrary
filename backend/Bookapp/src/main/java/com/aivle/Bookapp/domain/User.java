@@ -30,13 +30,14 @@ public class User {
 
     @Column(nullable = false, length = 50)
     @NotBlank(message = "비밀번호는 필수입니다.")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String pw;
 
     @Column(nullable = false, length = 50)
     @NotBlank(message = "이름은 필수입니다.")
     private String name;
 
-    @Column(nullable = false, length = 50)
+    @Column(nullable = false, length = 50, unique = true)
     @NotBlank(message = "닉네임은 필수입니다.")
     private String nickname;
 
