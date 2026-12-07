@@ -1,0 +1,14 @@
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+
+# IDE
+.idea/
+
+# H2 database
+data/*.mv.db
+data/*.trace.db
+backend/Bookapp/data/*.mv.db
+backend/Bookapp/data/*.trace.db

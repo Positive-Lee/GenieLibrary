@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class SignRequest {
+public class SignupRequest {
 
     @NotBlank
     @Email
