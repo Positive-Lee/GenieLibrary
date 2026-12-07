@@ -74,4 +74,24 @@ public class BookService {
 
     // 기존 도서 AI표지 저장
 
+
+    // 도서 추천
+    @Transactional
+    public Book recommend(Long id) {
+        Book existing = findById(id);
+
+        existing.setRecommend(existing.getRecommend() + 1);
+
+        return bookRepository.save(existing);
+    }
+
+    // 도서 비추천
+    @Transactional
+    public Book notRecommend(Long id) {
+        Book existing = findById(id);
+
+        existing.setNotRecommend(existing.getNotRecommend() + 1);
+
+        return bookRepository.save(existing);
+    }
 }
