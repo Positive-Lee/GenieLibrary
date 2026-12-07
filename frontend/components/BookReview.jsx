@@ -1,9 +1,8 @@
-import {useState, useEffect} from "react";
+import { useState, useEffect } from "react";
 import { getReviews, createReview } from "./review";
 
-function BookReview({bookId, user}) {
+function BookReview({ bookId, user }) {
     const [reviews, setReviews] = useState([]);
-    const [author, setAuthor] = useState("");
     const [content, setContent] = useState("");
 
     // 리뷰 조회
@@ -20,34 +19,30 @@ function BookReview({bookId, user}) {
         fetchReviews();
     }, [bookId]);
 
-    //리뷰 등록
+    // 리뷰 등록
     async function handleSubmit(e) {
         e.preventDefault();
 
-        if(!user){
-            alert("로그인 후 댓글을 작성할 수 있습니다.");
+        if (!user) {
             return;
         }
-        if (!author.trim() || !content.trim()) {
-            alert("작성자와 리뷰 내용을 입력해주세요.");
+
+        if (!content.trim()) {
+            alert("리뷰 내용을 입력해주세요.");
             return;
         }
 
         try {
             const newReview = await createReview({
-                bookId: String(bookId),
-                author: author.trim(),
-                content: content.trim(),
-                createdAt: new Date().toISOString()
+                bookId: Number(bookId),
+                content: content.trim()
             });
 
             setReviews(prev => [newReview, ...prev]);
-
-            setAuthor("");
             setContent("");
         } catch (error) {
             alert("리뷰 등록 실패");
-            console.log(error.message);
+            console.error(error);
         }
     }
 
@@ -55,44 +50,56 @@ function BookReview({bookId, user}) {
         <section className="book-review">
             <h2>리뷰 ({reviews.length})</h2>
 
-            <form
-            className="review-form"
-            onSubmit={handleSubmit} >
-                <input
-                value={author}
-                onChange={e => setAuthor(e.target.value)}
-                placeholder="작성자"
-                required />
+            {/* 로그인한 회원만 리뷰 작성 가능 */}
+            {user && (
+                <form
+                    className="review-form"
+                    onSubmit={handleSubmit}
+                >
+                    <div className="review-author">
+                        작성자: <strong>{user.nickname}</strong>
+                    </div>
 
-                <textarea
-                value={content}
-                onChange={e => setContent(e.target.value)}
-                placeholder="리뷰를 작성해주세요."
-                rows={4}
-                required />
+                    <textarea
+                        value={content}
+                        onChange={e => setContent(e.target.value)}
+                        placeholder="리뷰를 작성해주세요."
+                        rows={4}
+                        required
+                    />
 
-                <button type="submit">리뷰 등록</button>
-            </form>
+                    <button type="submit">
+                        리뷰 등록
+                    </button>
+                </form>
+            )}
 
+            {/* 리뷰 목록은 누구나 조회 가능 */}
             <div className="review-list">
                 {reviews.length === 0 && (
-                    <p className="empty-review">아직 작성된 리뷰가 없습니다.</p>
+                    <p className="empty-review">
+                        아직 작성된 리뷰가 없습니다.
+                    </p>
                 )}
+
                 {reviews.map(review => (
                     <article
-                    className="review-item"
-                    key={review.id} >
+                        className="review-item"
+                        key={review.id}
+                    >
                         <div className="review-header">
-                            <strong>{review.author}</strong>
+                            <strong>
+                                {review.nickname ?? review.author}
+                            </strong>
 
                             <span>
                                 {new Date(
                                     review.createdAt
                                 ).toLocaleDateString("ko-KR")}
                             </span>
-                            </div>
+                        </div>
 
-                            <p>{review.content}</p>
+                        <p>{review.content}</p>
                     </article>
                 ))}
             </div>
