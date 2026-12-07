@@ -53,4 +53,19 @@ public class BookController {
     public List<Book> searchBooks(@RequestParam("title_like") String keyword) {
         return bookService.search(keyword);
     }
+
+    // API-008 도서 추천
+    @PatchMapping("/books/{id}/recommend")
+    public Book recommend(@PathVariable Long id) {
+        return bookService.recommend(id);
+    }
+
+    // API-009 도서 비추천
+    @PatchMapping("/books/{id}/not-recommend")
+    public Book notRecommend(@PathVariable Long id) {
+        return bookService.notRecommend(id);
+    }
+
 }
+
+
