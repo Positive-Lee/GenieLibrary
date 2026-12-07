@@ -12,3 +12,6 @@ data/*.mv.db
 data/*.trace.db
 backend/Bookapp/data/*.mv.db
 backend/Bookapp/data/*.trace.db
+
+# VS Code 개인 설정
+.vscode/
