@@ -28,7 +28,7 @@ public class User {
     @Email(message = "이메일 형식이 아닙니다.")
     private String email;
 
-    @Column(nullable = false, length = 50)
+    @Column(nullable = false, length = 255)
     @NotBlank(message = "비밀번호는 필수입니다.")
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String pw;

@@ -3,6 +3,7 @@ package com.aivle.Bookapp.service;
 import com.aivle.Bookapp.datatransfer.LoginRequest;
 import com.aivle.Bookapp.datatransfer.LoginResponse;
 import com.aivle.Bookapp.datatransfer.SignupRequest;
+import com.aivle.Bookapp.datatransfer.UpdateRequest;
 import com.aivle.Bookapp.domain.User;
 import com.aivle.Bookapp.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -43,11 +44,17 @@ public class AuthService {
     }
 
     // 로그인
-    public LoginResponse login(LoginRequest login){
+    public LoginResponse login(LoginRequest login) {
+        System.out.println("회원 존재 여부: " +
+                userRepository.existsByEmail(login.getEmail()));
+
         User user = userRepository.findByEmail(login.getEmail())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "이메일 또는 비밀번호가 일치하지 않습니다."
                 ));
+
+        System.out.println("비밀번호 일치 여부: " +
+                passwordService.matches(login.getPw(), user.getPw()));
 
         if(!passwordService.matches(login.getPw(), user.getPw())) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "이메일 또는 비밀번호가 일치하지 않습니다.");
@@ -83,5 +90,10 @@ public class AuthService {
     // 로그아웃
     public void logout(String authorization) {
         tokenService.removeToken(authorization);
+    }
+
+    // 회원 정보 수정
+    public void update(String authorization, UpdateRequest update){
+        Long id = tokenService.validateToken(authorization);
     }
 }

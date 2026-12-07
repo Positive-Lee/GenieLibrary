@@ -30,7 +30,7 @@ public class AuthController {
         return authService.login(request);
     }
 
-    @PostMapping("/me")
+    @GetMapping("/me")
     public LoginResponse me(@RequestHeader(value = "Authorization", required = false) String authorization){
         return authService.me(authorization);
     }
