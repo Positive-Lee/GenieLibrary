@@ -95,5 +95,52 @@ public class AuthService {
     // 회원 정보 수정
     public void update(String authorization, UpdateRequest update){
         Long id = tokenService.validateToken(authorization);
+
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        if(update.getName() != null){
+            user.setName(update.getName());
+        }
+
+        if(update.getNickname() != null){
+            if(!update.getNickname().equals(user.getNickname()) && userRepository.existsByNickname(update.getNickname())){
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "이미 존재하는 닉네임입니다.");
+            }
+            user.setNickname(update.getNickname());
+        }
+
+        if (update.getPw() != null) {
+            if (update.getPw().isBlank()) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "비밀번호는 필수입니다.");
+            }
+
+            if (update.getCurrentPw() == null ||
+                    !passwordService.matches(update.getCurrentPw(), user.getPw())) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED, "현재 비밀번호가 일치하지 않습니다.");
+            }
+
+            user.setPw((passwordService.encode(update.getPw())));
+        }
+
+
+        userRepository.save(user);
+    }
+
+    public void delete(String authorization, String pw){
+        Long id = tokenService.validateToken(authorization);
+
+        User user = userRepository.findById(id)
+                        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "회원이 존재하지 않습니다."));
+
+        if(pw == null || !passwordService.matches(pw, user.getPw())){
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "비밀번호가 일치하지 않습니다.");
+        }
+        userRepository.deleteById(id);
+        tokenService.removeToken(authorization);
+        
     }
 }

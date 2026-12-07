@@ -54,7 +54,7 @@ function Header({ onSearch, user, onLogout }) {
       <div className="header-auth">
   {user ? (
     <>
-      <span>{user.nickname}님</span>
+      <NavLink to="/mypage">{user.nickname}님</NavLink>
       <button
         className="header-login"
         onClick={onLogout}

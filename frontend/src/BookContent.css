@@ -404,3 +404,112 @@
   }
 }
 
+/* 도서 상세 페이지 · Genie Library 보라색 테마 */
+.book-content {
+  color: var(--theme-text, #321b41);
+}
+
+.book-content .book-detail {
+  background: #fff;
+  border-color: var(--theme-border, #e9e0ef);
+}
+
+.book-content .book-cover,
+.book-content .book-description {
+  background: var(--theme-surface-tint, #f2ebf8);
+}
+
+.book-content .book-detail h3,
+.book-content .book-description h4 {
+  color: var(--theme-text, #321b41);
+}
+
+.book-content .book-detail > p,
+.book-content .book-description p {
+  color: var(--theme-muted, #665c6e);
+}
+
+/* 추천 · 비추천 */
+.book-content .book-votes button:first-child {
+  background: var(--theme-surface-tint, #f2ebf8);
+  border-color: #cfc4d8;
+  color: var(--theme-primary, #603984);
+}
+
+.book-content .book-votes button:nth-child(2) {
+  background: var(--theme-background, #faf8fc);
+  border-color: var(--theme-border, #e9e0ef);
+  color: var(--theme-muted, #665c6e);
+}
+
+/* 수정 · 삭제 · 목록 */
+.book-content .book-actions {
+  border-top-color: var(--theme-border, #e9e0ef);
+}
+
+.book-content .book-actions button {
+  background: var(--theme-surface-tint, #f2ebf8);
+  color: var(--theme-primary, #603984);
+}
+
+.book-content .book-actions button:first-child {
+  background: var(--theme-primary, #603984);
+  color: #fff;
+}
+
+.book-content .book-actions button:nth-child(2) {
+  background: #a62b46;
+  color: #fff;
+}
+
+/* 리뷰 영역 */
+.book-content .book-detail > :last-child {
+  border-top-color: var(--theme-border, #e9e0ef);
+  color: var(--theme-text, #321b41);
+}
+
+.book-content .book-detail > :last-child :is(h2, h3, strong) {
+  color: var(--theme-text, #321b41);
+}
+
+.book-content .book-detail > :last-child form {
+  background: var(--theme-background, #faf8fc);
+  border-color: var(--theme-border, #e9e0ef);
+}
+
+.book-content .book-detail > :last-child :is(input, textarea) {
+  background: #fff;
+  border-color: #cfc4d8;
+  color: var(--theme-text, #321b41);
+}
+
+.book-content .book-detail > :last-child :is(input, textarea):focus {
+  border-color: var(--theme-primary, #603984);
+  box-shadow: 0 0 0 3px rgb(96 57 132 / 14%);
+}
+
+.book-content .book-detail > :last-child form button {
+  background: var(--theme-primary, #603984);
+  color: #fff;
+}
+
+.book-content .book-detail > :last-child form button:hover {
+  background: var(--theme-primary-hover, #4e2d6c);
+}
+
+.book-content .book-detail > :last-child :is(li, .review-item, .review-card) {
+  background: #fff;
+  border-color: var(--theme-border, #e9e0ef);
+}
+
+.book-content .book-detail > :last-child :is(li, .review-item, .review-card):hover {
+  border-color: #bfa8d2;
+  box-shadow: 0 5px 18px rgb(96 57 132 / 8%);
+}
+
+.book-content .book-detail > :last-child > p,
+.book-content .book-detail > :last-child :is(li, .review-item, .review-card) p,
+.book-content .book-detail > :last-child :is(time, .review-date) {
+  color: var(--theme-muted, #665c6e);
+}
+

@@ -311,3 +311,79 @@
   }
 }
 
+/* 도서 등록 페이지 · Genie Library 보라색 테마 */
+.book-form,
+.book-form h3,
+.book-form .upload-placeholder p:first-child {
+  color: var(--theme-text, #321b41);
+}
+
+.book-form input:not([type="file"]),
+.book-form textarea,
+.book-form select {
+  border-color: #cfc4d8;
+  color: var(--theme-text, #321b41);
+}
+
+.book-form :is(input, textarea, select):focus {
+  border-color: var(--theme-primary, #603984);
+  box-shadow: 0 0 0 3px rgb(96 57 132 / 14%);
+}
+
+.book-form :is(input, textarea)::placeholder,
+.book-form .upload-placeholder,
+.book-form .upload-placeholder small,
+.book-form .uploaded-preview p {
+  color: var(--theme-muted, #665c6e);
+}
+
+/* 이미지 업로드 · AI 표지 */
+.book-form :is(.image-upload-section, .ai-cover) {
+  border-color: var(--theme-border, #e9e0ef);
+}
+
+.book-form .image-drop-zone {
+  border-color: #bfa8d2;
+  background: var(--theme-background, #faf8fc);
+}
+
+.book-form .image-drop-zone:hover,
+.book-form .image-drop-zone.dragging {
+  border-color: var(--theme-primary, #603984);
+  background: var(--theme-surface-tint, #f2ebf8);
+}
+
+.book-form .uploaded-preview img,
+.book-form .ai-cover img {
+  box-shadow: 0 4px 14px rgb(96 57 132 / 10%);
+}
+
+/* 기본 버튼 · 취소 */
+.book-form button,
+.book-form > div:last-child button:last-child {
+  background: var(--theme-surface-tint, #f2ebf8);
+  color: var(--theme-primary, #603984);
+}
+
+.book-form button:hover:not(:disabled),
+.book-form > div:last-child button:last-child:hover:not(:disabled) {
+  background: #e9ddf3;
+}
+
+/* AI 표지 생성 · 등록 */
+.book-form .ai-cover button,
+.book-form > div:last-child button:first-child,
+.book-form > div:last-child button:first-child:disabled:hover {
+  background: var(--theme-primary, #603984);
+  color: #fff;
+}
+
+.book-form .ai-cover button:hover:not(:disabled),
+.book-form > div:last-child button:first-child:hover:not(:disabled) {
+  background: var(--theme-primary-hover, #4e2d6c);
+}
+
+.book-form button:focus-visible {
+  outline: 2px solid var(--theme-primary, #603984);
+  outline-offset: 3px;
+}
