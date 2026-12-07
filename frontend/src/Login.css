@@ -97,3 +97,45 @@
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+
+///로그인 이후
+
+   .library-header .header-account {
+       display: flex;
+       align-items: center;
+       gap: 8px;
+       margin-inline-start: 12px;
+   }
+
+.library-header .header-nickname {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--theme-surface-tint, #f2ebf8);
+    color: var(--theme-primary, #603984);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.library-header .header-logout-button {
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid #cfc4d8;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--theme-primary, #603984);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.library-header .header-logout-button:hover {
+    background: var(--theme-surface-tint, #f2ebf8);
+}
+
+.library-header .header-logout-button:focus-visible {
+    outline: 2px solid var(--theme-primary, #603984);
+    outline-offset: 3px;
+}
