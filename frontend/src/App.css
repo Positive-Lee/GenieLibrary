@@ -613,3 +613,131 @@ nav a[aria-current="page"] {
   }
 }
 
+/* Genie Library 보라색 테마 */
+:root {
+  --theme-primary: #603984;
+  --theme-primary-hover: #4e2d6c;
+  --theme-primary-active: #3e2356;
+  --theme-background: #faf8fc;
+  --theme-surface-tint: #f2ebf8;
+  --theme-border: #e9e0ef;
+  --theme-text: #321b41;
+  --theme-muted: #665c6e;
+}
+
+body,
+#root {
+  background: var(--theme-background);
+  color: var(--theme-text);
+}
+
+.library-title,
+.section-heading h2 {
+  color: var(--theme-text);
+}
+
+.library-header,
+.navigation,
+nav,
+.featured-section,
+.book-card,
+.featured-books .book-card,
+.sort-select {
+  border-color: var(--theme-border);
+}
+
+.search-input,
+.empty-books {
+  background: var(--theme-background);
+  color: var(--theme-muted);
+}
+
+.search-input {
+  border-color: var(--theme-border);
+}
+
+.search-input:focus,
+.sort-select:focus {
+  border-color: var(--theme-primary);
+  box-shadow: 0 0 0 3px rgb(96 57 132 / 14%);
+}
+
+.search-button {
+  background: var(--theme-primary);
+}
+
+.search-button:hover {
+  background: var(--theme-primary-hover);
+}
+
+.search-button:active {
+  background: var(--theme-primary-active);
+}
+
+.navigation a:hover,
+nav a:hover {
+  color: var(--theme-primary);
+}
+
+.navigation a.active,
+nav a.active,
+.navigation a[aria-current="page"],
+nav a[aria-current="page"] {
+  color: var(--theme-primary);
+  border-bottom-color: var(--theme-primary);
+}
+
+.book-card:hover,
+.featured-books .book-card:hover {
+  border-color: #bfa8d2;
+  box-shadow: 0 6px 20px rgb(96 57 132 / 10%);
+}
+
+.book-rank {
+  background: #fff2d6;
+  color: #694500;
+}
+
+.new-badge {
+  background: var(--theme-surface-tint);
+  color: var(--theme-primary);
+}
+
+.library-header a[href="/login"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 38px;
+  margin-inline-start: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--theme-border);
+  border-radius: 6px;
+  background: var(--theme-surface-tint);
+  color: var(--theme-primary);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.library-header a[href="/login"]:hover {
+  background: #e9ddf3;
+  border-color: #bfa8d2;
+  color: var(--theme-primary-hover);
+}
+
+.search-button:focus-visible,
+.library-header a[href="/login"]:focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .library-header a[href="/login"] {
+    min-height: 36px;
+    margin-inline-start: 4px;
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}

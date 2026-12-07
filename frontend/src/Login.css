@@ -1,0 +1,99 @@
+.login-page {
+    display: grid;
+    justify-items: center;
+    padding: clamp(32px, 7vw, 72px) 16px;
+    background: #faf8fc;
+}
+
+.login-page .login-container {
+    box-sizing: border-box;
+    width: min(100%, 440px);
+    padding: clamp(24px, 5vw, 40px);
+    background: #fff;
+    border: 1px solid #e9e0ef;
+    border-radius: 20px;
+    box-shadow: 0 12px 36px rgb(58 31 75 / 8%);
+}
+
+.login-page h1 {
+    margin: 0 0 8px;
+    color: #321b41;
+    font-size: 28px;
+    text-align: center;
+}
+
+.login-page .login-container > p {
+    margin: 0 0 28px;
+    color: #665c6e;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.login-page form {
+    display: grid;
+    gap: 8px;
+}
+
+.login-page label {
+    color: #362841;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-page input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 8px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #cfc4d8;
+    border-radius: 10px;
+    color: #28202f;
+    font: inherit;
+}
+
+.login-page input::placeholder {
+    color: #766c80;
+}
+
+.login-page .login-button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 4px;
+    padding: 10px 16px;
+    background: #603984;
+    border: 0;
+    border-radius: 10px;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-page .login-button:hover {
+    background: #4e2d6c;
+}
+
+.login-page :is(input, button, a):focus-visible {
+    outline: 2px solid #603984;
+    outline-offset: 3px;
+}
+
+.login-page .signup-link {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 24px;
+    color: #665c6e;
+    font-size: 14px;
+}
+
+.login-page .signup-link a {
+    color: #603984;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
