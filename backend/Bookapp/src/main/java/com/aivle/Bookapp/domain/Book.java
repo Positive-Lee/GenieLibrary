@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Getter @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Book {
+public class  Book {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
