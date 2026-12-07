@@ -98,8 +98,6 @@
     text-underline-offset: 3px;
 }
 
-///로그인 이후
-
    .library-header .header-account {
        display: flex;
        align-items: center;

@@ -145,3 +145,50 @@
     height: 190px;
   }
 }
+
+/* 도서 수정 페이지 · Genie Library 보라색 테마 */
+.book-edit h2,
+.book-edit :is(input, textarea) {
+  color: var(--theme-text, #321b41);
+}
+
+.book-edit form {
+  border-color: var(--theme-border, #e9e0ef);
+}
+
+.book-edit :is(input, textarea) {
+  border-color: #cfc4d8;
+}
+
+.book-edit :is(input, textarea):focus {
+  border-color: var(--theme-primary, #603984);
+  box-shadow: 0 0 0 3px rgb(96 57 132 / 14%);
+}
+
+.book-edit .cover-preview img {
+  background: var(--theme-surface-tint, #f2ebf8);
+  border-color: var(--theme-border, #e9e0ef);
+}
+
+.book-edit form > button[type="submit"] {
+  background: var(--theme-primary, #603984);
+  color: #fff;
+}
+
+.book-edit form > button[type="submit"]:hover {
+  background: var(--theme-primary-hover, #4e2d6c);
+}
+
+.book-edit form > button[type="button"] {
+  background: var(--theme-surface-tint, #f2ebf8);
+  color: var(--theme-primary, #603984);
+}
+
+.book-edit form > button[type="button"]:hover {
+  background: #e9ddf3;
+}
+
+.book-edit form > button:focus-visible {
+  outline: 2px solid var(--theme-primary, #603984);
+  outline-offset: 3px;
+}
