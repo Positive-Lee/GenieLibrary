@@ -11,6 +11,7 @@ function Login({onLogin}) {
 
     const handleLogin = async(e) => {
         e.preventDefault();
+        
         setError("");
 
         try {
@@ -18,7 +19,7 @@ function Login({onLogin}) {
             onLogin(user);
             navigate("/");
         } catch (error) {
-            setError("로그인 실패", error.message);
+            setError(error.message);
         }
     };
     return (
@@ -50,6 +51,7 @@ function Login({onLogin}) {
             required
           />
 
+          {error && <p style={{color: "red"}}>{error}</p>}
           <button type="submit" className="login-button">
             로그인
           </button>
