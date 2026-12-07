@@ -38,8 +38,8 @@ public class  Book {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private LocalDateTime updatedAt;
 
-    private Integer recommend = 0;
-    private Integer notRecommend = 0;
+    private Integer recommend;
+    private Integer notRecommend;
 
     @PrePersist
     public void onCreate() {
