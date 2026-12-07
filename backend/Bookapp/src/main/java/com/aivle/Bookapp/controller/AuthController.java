@@ -3,6 +3,7 @@ package com.aivle.Bookapp.controller;
 import com.aivle.Bookapp.datatransfer.LoginRequest;
 import com.aivle.Bookapp.datatransfer.LoginResponse;
 import com.aivle.Bookapp.datatransfer.SignupRequest;
+import com.aivle.Bookapp.datatransfer.UpdateRequest;
 import com.aivle.Bookapp.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -46,4 +47,17 @@ public class AuthController {
         return ResponseEntity.status(e.getStatusCode())
                 .body(Map.of("message", e.getReason() == null ? "요청 실패" : e.getReason()));
     }
+
+    @PatchMapping("/me")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void update(@RequestHeader("Authorizaion") String authorizaion, @Valid @RequestBody UpdateRequest update){
+        authService.update(authorizaion, update);
+    }
+
+    @DeleteMapping("/me")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@RequestHeader("Authorization") String authorization, @RequestBody Map<String, String> request){
+        authService.delete(authorization, request.get("pw") );
+    }
+
 }

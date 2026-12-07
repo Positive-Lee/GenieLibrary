@@ -2,6 +2,7 @@ package com.aivle.Bookapp.controller;
 
 import com.aivle.Bookapp.domain.Book;
 import com.aivle.Bookapp.service.BookService;
+import com.aivle.Bookapp.service.TokenService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -15,6 +16,7 @@ import java.util.List;
 public class BookController {
 
     private final BookService bookService;
+    private final TokenService tokenService;
 
     // API-001 도서 전체 조회
     @GetMapping("/books")
@@ -30,21 +32,24 @@ public class BookController {
 
     // API-003 도서 등록
     @PostMapping("/books")
-    public ResponseEntity<Book> createBook(@Valid @RequestBody Book book) {
-        Book saved = bookService.create(book);
+    public ResponseEntity<Book> createBook(@Valid @RequestBody Book book, @RequestHeader (value = "Authorization", required = false) String authorization) {
+        Long userId = tokenService.validateToken(authorization);
+        Book saved = bookService.create(book, userId);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
     // API-004 도서 부분 수정
     @PatchMapping("/books/{id}")
-    public Book updateBook(@PathVariable Long id, @RequestBody Book book) {
-        return bookService.update(id, book);
+    public Book updateBook(@PathVariable Long id, @RequestBody Book book, @RequestHeader(value = "Authorization", required = false) String authorization) {
+        Long userId = tokenService.validateToken(authorization);
+        return bookService.update(id, book, userId);
     }
 
     // API-005 도서 삭제
     @DeleteMapping("/books/{id}")
-    public ResponseEntity<Void> deleteBook(@PathVariable Long id) {
-        bookService.delete(id);
+    public ResponseEntity<Void> deleteBook(@PathVariable Long id, @RequestHeader(value = "Authorization", required = false) String authorization) {
+        Long userId = tokenService.validateToken(authorization);
+        bookService.delete(id, userId);
         return ResponseEntity.noContent().build();
     }
 

@@ -1,7 +1,7 @@
 import {useState, useEffect} from "react";
 import { getReviews, createReview } from "./review";
 
-function BookReview({bookId}) {
+function BookReview({bookId, user}) {
     const [reviews, setReviews] = useState([]);
     const [author, setAuthor] = useState("");
     const [content, setContent] = useState("");
@@ -24,6 +24,10 @@ function BookReview({bookId}) {
     async function handleSubmit(e) {
         e.preventDefault();
 
+        if(!user){
+            alert("로그인 후 댓글을 작성할 수 있습니다.");
+            return;
+        }
         if (!author.trim() || !content.trim()) {
             alert("작성자와 리뷰 내용을 입력해주세요.");
             return;

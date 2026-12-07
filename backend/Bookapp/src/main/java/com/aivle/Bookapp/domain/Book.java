@@ -32,6 +32,10 @@ public class  Book {
     @Column(columnDefinition = "TEXT")
     private String coverImageUrl;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
+
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private LocalDateTime createdAt;
 
@@ -53,4 +57,6 @@ public class  Book {
     public void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
+
+
 }

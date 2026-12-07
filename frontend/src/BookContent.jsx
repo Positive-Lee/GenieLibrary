@@ -5,7 +5,7 @@ import { getBook, deleteBook } from "../components/books";
 import BookReview from '../components/BookReview';
 
 
-function BookContent() {
+function BookContent({user}) {
   const {id} = useParams();
   const navigate = useNavigate();
 
@@ -14,14 +14,22 @@ function BookContent() {
   const [error, setError] = useState(null);
 
   async function handleDelete() {
-      if (!window.confirm("정말 삭제하시겠습니다?")) return;
-
-      try {
+    if (!user) {
+      alert("로그인 후 이용할 수 있습니다.");
+      navigate("/login");
+      return;
+    }
+    if (!window.confirm("정말 삭제하시겠습니다?")) return;
+    
+    try {
         await deleteBook(id);
         navigate("/");
       } catch(error) {
-        console.error(error);
+        if (error.message === "403") {
+        alert("작성자만 삭제할 수 있습니다.");
+        } else {
         alert("삭제에 실패했습니다.");
+        }
       }
     }
 
@@ -34,6 +42,11 @@ function BookContent() {
           method: "PATCH",
         });
 
+        if (!user) {
+          alert("로그인 후 이용할 수 있습니다.");
+          navigate("/login");
+          return;
+        }
         if (!res.ok) {
           const message = await res.text();
           console.error("PATCH 실패:", res.status, message);
@@ -100,10 +113,14 @@ function BookContent() {
         </div>
 
         <div className="book-actions">
-          <button onClick={() => navigate(`/books/${id}/edit`)}>수정</button>
-          <button onClick={handleDelete}>삭제</button>
+          {user && (
+            <button onClick={() => navigate(`/books/${id}/edit`)}>수정</button>
+          )}
+          {user && (
+            <button onClick={handleDelete}>삭제</button>
+          )}
         </div>
-        <BookReview bookId={id} />
+        <BookReview bookId={id} user={user} />
       </div>
         </section>
     );
