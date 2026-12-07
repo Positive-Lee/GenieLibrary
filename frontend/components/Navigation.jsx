@@ -9,7 +9,12 @@ function Navigation() {
       </NavLink>
 
       {/* 도서 등록 페이지로 이동 */}
-      <NavLink to="/books/new">
+      <NavLink to="/books/new"
+      onClick={() => {
+        if(!user){
+          alert("회원가입 및 로그인 후 이용해주세요.")
+        }
+      }}>
         도서 등록
       </NavLink>
     </nav>

@@ -1,5 +1,6 @@
 import './App.css';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import {checkLogin } from '../components/auth';
 import Header from '../components/Header';
 import Navigation from '../components/Navigation';
 import BookForm from './BookForm';
@@ -48,6 +49,22 @@ const handleUpdateUser = (userInfo) => {
     setSearchKeyword(keyword.trim());
     navigate('/search');
   };
+
+  useEffect(() => {
+    async function validateLogin(){
+      try{
+        const valid = await checkLogin();
+        if(!valid){
+          setUser(null);
+          localStorage.removeItem("user");
+          localStorage.removeItem("accessToken");
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    }
+    validateLogin();
+  }, []);
 
   return (
     <>

@@ -51,12 +51,14 @@ export async function updateUser(data){
 }
 
 // 회원 탈퇴
-export async function deleteUser(){
+export async function deleteUser(pw){
+    const token = localStorage.getItem("accessToken");
+
     const response = await fetch(`${API_URL}/me`, {
         method: "DELETE",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${loacalStorage.getItem("accessToken")}`
+            "Authorization": `Bearer ${token}`
         },
         body: JSON.stringify({pw})
     });
@@ -64,5 +66,24 @@ export async function deleteUser(){
     if(!response.ok){
         const error = await response.json().catch(() => ({}));
         throw new Error(error.message || "회원 탈퇴  실패");
+    }
+}
+
+export async function checkLogin() {
+    const token = localStorage.getItem("accessToken");
+
+    if(!token) return false;
+
+    const response = await fetch(`${API_URL}/me`, {
+        method: "GET",
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    });
+
+    if (response.status === 401) return false;
+
+    if(!response.ok){
+        throw new Error("인증 확인 실패");
     }
 }
