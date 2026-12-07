@@ -11,6 +11,7 @@ import BookContent from './BookContent';
 import BookEdit from './BookEdit';
 import Login from './Login';
 import Signup from './Signup';
+import MyPage from './MyPage';
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -33,6 +34,11 @@ const handleLogout = () => {
   localStorage.removeItem("user");
   localStorage.removeItem("accessToken");
   navigate("/");
+};
+
+const handleUpdateUser = (userInfo) => {
+  setUser(userInfo);
+  localStorage.setItem("user", JSON.stringify(userInfo));
 };
 
   const [searchKeyword, setSearchKeyword] = useState("");
@@ -77,6 +83,14 @@ const handleLogout = () => {
 
   {/* 회원 가입 페이지 */}
   <Route path="/signup" element={<Signup />} />
+
+  {/* 마이페이지 */}
+  <Route path="/mypage" element={user ? (
+    <MyPage 
+    user={user}
+    onUpdate={handleUpdateUser}
+    onLogout={handleLogout} /> 
+  ) : (<Navigate to="/login" replace />)} />
 </Routes>
     </>
   );
