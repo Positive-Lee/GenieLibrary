@@ -1,11 +1,15 @@
 package com.aivle.Bookapp.service;
 
 import com.aivle.Bookapp.domain.Book;
+import com.aivle.Bookapp.domain.User;
 import com.aivle.Bookapp.exception.BookNotFoundException;
 import com.aivle.Bookapp.repository.BookRepository;
+import com.aivle.Bookapp.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -13,6 +17,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BookService {
     private final BookRepository bookRepository;
+    private final UserRepository userRepository;
 
     // 도서 전체 조회
     @Transactional(readOnly = true)
@@ -29,7 +34,10 @@ public class BookService {
 
     // 도서 등록
     @Transactional
-    public Book create(Book book) {
+    public Book create(Book book, Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+        book.setUser(user);
         return bookRepository.save(book);
     }
 
@@ -59,11 +67,10 @@ public class BookService {
 
     // 도서 삭제
     @Transactional
-    public void delete(Long id) {
-        if (!bookRepository.existsById(id)) {
-            throw new BookNotFoundException(id);
-        }
-        bookRepository.deleteById(id);
+    public void delete(Long id, Long userId) {
+        Book existing = findById(id);
+        checkId(existing, userId);
+        bookRepository.delete(existing);
     }
 
     // 도서 검색
@@ -93,5 +100,11 @@ public class BookService {
         existing.setNotRecommend(existing.getNotRecommend() + 1);
 
         return bookRepository.save(existing);
+    }
+
+    private void checkId(Book book, Long userId) {
+        if (book.getUser() == null || !book.getUser().getId().equals(userId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "작성자만 수정/삭제할 수 있습니다.");
+        }
     }
 }

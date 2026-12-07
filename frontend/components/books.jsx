@@ -20,14 +20,18 @@ export async function getBook(id) {
     }
 }
 
+// 토큰 헤더 생성
+const authHeader = () => ({
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${localStorage.getItem("accessToken")}`
+});
+
 // 도서 등록
 export async function createBook(book) {
     try {
         const response = await fetch(API_URL, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: authHeader(),
             body: JSON.stringify(book)
         });
 
@@ -58,10 +62,13 @@ export async function updateBook(id, book) {
 export async function deleteBook(id) {
     try {
         const response = await fetch(`${API_URL}/${id}`, {
-            method: "DELETE"
+            method: "DELETE",
+            headers: authHeader()
         });
+        if (!response.ok) throw new Error(response.status);
     } catch(error) {
         console.log("도서 삭제 실패: ", error);
+        throw error;
     }
 }
 

@@ -25,8 +25,11 @@ function BookContent({user}) {
         await deleteBook(id);
         navigate("/");
       } catch(error) {
-        console.error(error);
+        if (error.message === "403") {
+        alert("작성자만 삭제할 수 있습니다.");
+        } else {
         alert("삭제에 실패했습니다.");
+        }
       }
     }
 
