@@ -1,0 +1,406 @@
+/* 도서 상세 페이지 전체 */
+.book-content {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+/* 도서 정보 카드 */
+.book-detail {
+  padding: 32px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+/* 책 표지 */
+.book-cover {
+  display: block;
+  width: 220px;
+  height: 300px;
+  object-fit: cover;
+  background: #eeeeee;
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+
+/* 책 제목 */
+.book-detail h3 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+/* 저자 */
+.book-detail > p {
+  font-size: 15px;
+  color: #777777;
+  margin-bottom: 30px;
+}
+
+/* 도서 소개 */
+.book-description {
+  padding: 24px;
+  background: #f7f7f7;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.book-description h4 {
+  font-size: 18px;
+  margin: 0 0 14px;
+}
+
+.book-description p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* =========================
+   추천 / 비추천 버튼
+========================= */
+
+.book-votes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 28px;
+}
+
+.book-votes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 18px;
+  min-width: 120px;
+
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #333333;
+
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* 추천 버튼 */
+.book-votes button:first-child {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #2563eb;
+}
+
+/* 비추천 버튼 */
+.book-votes button:nth-child(2) {
+  background: #f8f9fa;
+  border-color: #e5e7eb;
+  color: #555555;
+}
+
+.book-votes button:hover {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+/* =========================
+   수정 / 삭제 / 목록 버튼
+========================= */
+
+.book-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid #eeeeee;
+}
+
+.book-actions button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #eeeeee;
+  color: #111111;
+}
+
+.book-actions button:first-child {
+  background: #111111;
+  color: white;
+}
+
+.book-actions button:nth-child(2) {
+  background: #dc3545;
+  color: white;
+}
+
+.book-actions button:hover {
+  opacity: 0.85;
+}
+
+/* =========================
+   모바일
+========================= */
+
+@media (max-width: 600px) {
+  .book-content {
+    margin: 20px auto;
+    padding: 16px;
+  }
+
+  .book-detail {
+    padding: 20px;
+  }
+
+  .book-votes {
+    flex-wrap: wrap;
+  }
+
+  .book-votes button {
+    min-width: 0;
+  }
+}
+
+
+/* =========================
+   리뷰 UI 디자인 개선
+========================= */
+
+/* 리뷰 전체 영역 */
+.book-detail > :last-child {
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid #eeeeee;
+}
+
+/* 리뷰 제목 */
+.book-detail > :last-child h2,
+.book-detail > :last-child h3 {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #222222;
+}
+
+/* 리뷰 작성 폼 */
+.book-detail > :last-child form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+
+  width: 100%;
+  padding: 24px;
+  margin: 0 0 32px;
+
+  background: #f8f9fa;
+  border: 1px solid #eceef0;
+  border-radius: 14px;
+
+  box-sizing: border-box;
+}
+
+/* 작성자 입력창 */
+.book-detail > :last-child input {
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* 리뷰 내용 입력창 */
+.book-detail > :last-child textarea {
+  display: block;
+  width: 100%;
+  min-height: 140px;
+  padding: 16px;
+
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+/* 입력창 포커스 */
+.book-detail > :last-child input:focus,
+.book-detail > :last-child textarea:focus {
+  outline: none;
+  border-color: #777777;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.04);
+}
+
+/* 리뷰 등록 버튼 */
+.book-detail > :last-child form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+
+  min-width: 130px;
+  height: 44px;
+  padding: 0 24px;
+
+  background: #171717;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.book-detail > :last-child form button:hover {
+  background: #444444;
+  transform: translateY(-1px);
+}
+
+/* 리뷰가 없을 때 안내 문구 */
+.book-detail > :last-child > p {
+  padding: 28px 16px;
+  text-align: center;
+  color: #999999;
+  font-size: 14px;
+}
+
+/* =========================
+   모바일 반응형
+========================= */
+
+@media (max-width: 600px) {
+  .book-detail > :last-child {
+    margin-top: 28px;
+    padding-top: 24px;
+  }
+
+  .book-detail > :last-child form {
+    padding: 16px;
+  }
+
+  .book-detail > :last-child form button {
+    width: 100%;
+  }
+}
+
+
+/* =========================
+   등록된 리뷰 목록 디자인
+========================= */
+
+/* 리뷰 영역의 기본 글꼴 */
+.book-detail > :last-child {
+  font-family: inherit;
+  color: #222222;
+}
+
+/* 리뷰 목록: ul 구조인 경우 */
+.book-detail > :last-child ul {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 리뷰 카드: li 구조인 경우 */
+.book-detail > :last-child li {
+  padding: 22px 24px;
+  background: #ffffff;
+  border: 1px solid #e7e9ed;
+  border-radius: 12px;
+
+  list-style: none;
+  transition: all 0.2s ease;
+}
+
+/* 리뷰 카드: div 구조인 경우 */
+.book-detail > :last-child .review-item,
+.book-detail > :last-child .review-card {
+  padding: 22px 24px;
+  margin-bottom: 14px;
+
+  background: #ffffff;
+  border: 1px solid #e7e9ed;
+  border-radius: 12px;
+
+  transition: all 0.2s ease;
+}
+
+/* 마우스 올렸을 때 */
+.book-detail > :last-child li:hover,
+.book-detail > :last-child .review-item:hover,
+.book-detail > :last-child .review-card:hover {
+  border-color: #cfd3da;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+}
+
+/* 리뷰 작성자 */
+.book-detail > :last-child li strong,
+.book-detail > :last-child .review-item strong,
+.book-detail > :last-child .review-card strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #222222;
+}
+
+/* 리뷰 작성자와 날짜 사이 간격 */
+.book-detail > :last-child li strong,
+.book-detail > :last-child .review-item strong,
+.book-detail > :last-child .review-card strong {
+  margin-right: 12px;
+}
+
+/* 리뷰 날짜 */
+.book-detail > :last-child li time,
+.book-detail > :last-child .review-date {
+  color: #999999;
+  font-size: 12px;
+}
+
+/* 리뷰 내용 */
+.book-detail > :last-child li p,
+.book-detail > :last-child .review-item p,
+.book-detail > :last-child .review-card p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #444444;
+  overflow-wrap: anywhere;
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  .book-detail > :last-child li,
+  .book-detail > :last-child .review-item,
+  .book-detail > :last-child .review-card {
+    padding: 18px 16px;
+  }
+}
+

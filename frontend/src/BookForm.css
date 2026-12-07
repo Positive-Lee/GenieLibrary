@@ -1,0 +1,313 @@
+
+/* =========================
+   도서 등록 페이지
+========================= */
+
+.book-form {
+  width: 100%;
+  max-width: 900px;
+  margin: 48px auto;
+  padding: 32px 40px 60px;
+  box-sizing: border-box;
+  color: #222;
+}
+
+/* 제목 */
+.book-form h2 {
+  margin: 0 0 32px;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* 입력 영역 간격 */
+.book-form > div {
+  margin-bottom: 18px;
+}
+
+/* 공통 입력창 */
+.book-form input:not([type="file"]),
+.book-form textarea,
+.book-form select {
+  display: block;
+  width: 100%;
+  padding: 15px 18px;
+  box-sizing: border-box;
+
+  border: 1px solid #e2e4e8;
+  border-radius: 10px;
+  background: #fff;
+  color: #222;
+
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+/* 입력창 포커스 */
+.book-form input:focus,
+.book-form textarea:focus,
+.book-form select:focus {
+  border-color: #555;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.04);
+}
+
+.book-form input::placeholder,
+.book-form textarea::placeholder {
+  color: #a0a4ab;
+}
+
+/* 요약 입력창 */
+.book-form textarea {
+  min-height: 170px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+/* 섹션 제목 */
+.book-form h3 {
+  margin: 0 0 20px;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: left;
+  color: #222;
+}
+
+/* =========================
+   이미지 업로드
+========================= */
+
+.image-upload-section {
+  margin-top: 36px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 14px;
+}
+
+.image-drop-zone {
+  width: 100%;
+  min-height: 200px;
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 2px dashed #d6d9df;
+  border-radius: 12px;
+  background: #fafbfc;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.image-drop-zone:hover {
+  border-color: #777;
+  background: #f4f5f7;
+}
+
+.image-drop-zone.dragging {
+  border-color: #333;
+  background: #f0f1f3;
+  transform: scale(1.005);
+}
+
+.upload-placeholder {
+  padding: 28px;
+  text-align: center;
+  color: #555;
+}
+
+.upload-placeholder p {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.upload-placeholder p:first-child {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.upload-placeholder small {
+  display: block;
+  margin-top: 14px;
+  font-size: 12px;
+  color: #999;
+}
+
+/* 업로드 미리보기 */
+.uploaded-preview {
+  padding: 20px;
+  text-align: center;
+}
+
+.uploaded-preview img {
+  display: block;
+  max-width: 180px;
+  max-height: 250px;
+  width: auto;
+  height: auto;
+  margin: 0 auto 12px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.uploaded-preview p {
+  font-size: 13px;
+  color: #888;
+}
+
+/* =========================
+   AI 표지 생성
+========================= */
+
+.ai-cover {
+  margin-top: 24px;
+  padding: 28px;
+
+  border: 1px solid #ececec;
+  border-radius: 14px;
+  background: #fff;
+}
+
+/* AI 영역 내부 입력 간격 */
+.ai-cover > div {
+  margin-bottom: 14px;
+}
+
+.ai-cover select {
+  cursor: pointer;
+}
+
+/* =========================
+   버튼
+========================= */
+
+.book-form button {
+  padding: 13px 28px;
+  border: none;
+  border-radius: 9px;
+
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* 기본 버튼 */
+.book-form button {
+  background: #f0f1f3;
+  color: #333;
+}
+
+.book-form button:hover:not(:disabled) {
+  background: #e3e5e8;
+}
+
+/* AI 표지 생성 버튼 */
+.ai-cover button {
+  background: #222;
+  color: #fff;
+  min-width: 150px;
+}
+
+.ai-cover button:hover:not(:disabled) {
+  background: #444;
+}
+
+/* 비활성화 */
+.book-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 등록 / 취소 버튼 영역 */
+.book-form > div:last-child {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* 등록 버튼 */
+.book-form > div:last-child button:first-child {
+  background: #222;
+  color: #fff;
+  min-width: 120px;
+}
+
+.book-form > div:last-child button:first-child:hover {
+  background: #444;
+}
+
+/* 취소 버튼 */
+.book-form > div:last-child button:last-child {
+  background: #f1f2f4;
+  color: #444;
+  min-width: 120px;
+}
+
+/* =========================
+   이미지 후보
+========================= */
+
+.book-form img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.ai-cover img {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
+}
+
+.ai-cover img:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================
+   반응형
+========================= */
+
+@media (max-width: 600px) {
+  .book-form {
+    margin: 20px auto;
+    padding: 20px 16px 40px;
+  }
+
+  .book-form h2 {
+    font-size: 23px;
+  }
+
+  .book-form h3 {
+    font-size: 17px;
+  }
+
+  .image-upload-section,
+  .ai-cover {
+    padding: 20px 16px;
+  }
+
+  .image-drop-zone {
+    min-height: 170px;
+  }
+
+  .book-form > div:last-child {
+    justify-content: stretch;
+  }
+
+  .book-form > div:last-child button {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
