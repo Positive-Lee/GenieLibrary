@@ -7,5 +7,5 @@ import java.util.List;
 
 public interface ReviewRepository extends JpaRepository<Review, Long> {
 
-    List<Review> findByBook_BookId(Long bookId);
+    List<Review> findByBook_Id(Long Id);
 }
