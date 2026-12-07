@@ -43,8 +43,9 @@ public class BookService {
 
     // 도서 부분 수정
     @Transactional
-    public Book update(Long id, Book book) {
+    public Book update(Long id, Book book, Long userId) {
         Book existing = findById(id);
+        checkId(existing, userId);
 
         if (book.getTitle() != null) {
             existing.setTitle(book.getTitle());

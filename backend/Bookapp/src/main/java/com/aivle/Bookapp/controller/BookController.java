@@ -40,8 +40,9 @@ public class BookController {
 
     // API-004 도서 부분 수정
     @PatchMapping("/books/{id}")
-    public Book updateBook(@PathVariable Long id, @RequestBody Book book) {
-        return bookService.update(id, book);
+    public Book updateBook(@PathVariable Long id, @RequestBody Book book, @RequestHeader(value = "Authorization", required = false) String authorization) {
+        Long userId = tokenService.validateToken(authorization);
+        return bookService.update(id, book, userId);
     }
 
     // API-005 도서 삭제

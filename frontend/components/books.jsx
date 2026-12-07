@@ -46,15 +46,14 @@ export async function updateBook(id, book) {
     try {
         const response = await fetch(`${API_URL}/${id}`, {
             method: "PATCH",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: authHeader(),
             body: JSON.stringify(book)
         });
-
+        if (!response.ok) throw new Error(response.status);
         return response.json();
     } catch(error) {
         console.log("도서 수정 실패: ", error);
+        throw error;
     }
 }
 

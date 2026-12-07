@@ -88,8 +88,12 @@ function BookEdit() {
 
             navigate(`/books/${id}`);
         } catch(error) {
+            if (error.message === "403") {
+            alert("작성자만 수정할 수 있습니다.");
+                 } else {
             console.error(error);
             alert("수정 실패");
+            }
         }
     }
 
