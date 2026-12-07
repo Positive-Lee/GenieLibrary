@@ -5,7 +5,7 @@ import Navigation from '../components/Navigation';
 import BookForm from './BookForm';
 import BookItem from '../components/BookItem';
 import BookList from '../components/BookList';
-import { Route, Routes, useNavigate } from 'react-router-dom';
+import { Route, Routes, useNavigate, Navigate } from 'react-router-dom';
 import Home from './Home';
 import BookContent from './BookContent';
 import BookEdit from './BookEdit';
@@ -49,7 +49,7 @@ const handleLogout = () => {
       user={user}
       onLogout={handleLogout} />
 
-      <Navigation />
+      <Navigation user={user} />
 
       <Routes>
   {/* 홈페이지 - 전체 도서 목록 */}
@@ -63,15 +63,14 @@ const handleLogout = () => {
     path="/search"
     element={<Home searchKeyword={searchKeyword} />}
   />
-
   {/* 도서 등록 */}
-  <Route path="/books/new" element={<BookForm />} />
+  <Route path="/books/new" element={user ? <BookForm /> : <Navigate to="/login" replace />} />
 
   {/* 도서 상세 */}
-  <Route path="/books/:id" element={<BookContent />} />
+  <Route path="/books/:id" element={<BookContent user={user}/>} />
 
   {/* 도서 수정 */}
-  <Route path="/books/:id/edit" element={<BookEdit />} />
+  <Route path="/books/:id/edit" element={user ? <BookEdit /> : <Navigate to="/login" replace />} />
 
   {/* 로그인 페이지 */}
   <Route path="/login" element={<Login onLogin={handleLogin} />} />
