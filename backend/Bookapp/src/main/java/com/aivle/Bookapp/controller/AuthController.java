@@ -50,8 +50,8 @@ public class AuthController {
 
     @PatchMapping("/me")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void update(@RequestHeader("Authorizaion") String authorizaion, @Valid @RequestBody UpdateRequest update){
-        authService.update(authorizaion, update);
+    public void update(@RequestHeader("Authorization") String authorization, @Valid @RequestBody UpdateRequest update){
+        authService.update(authorization, update);
     }
 
     @DeleteMapping("/me")
