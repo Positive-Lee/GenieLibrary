@@ -11,7 +11,8 @@ export async function login(email, pw) {
     });
 
     if (!response.ok) {
-        throw new Error("이메일 또는 비밀번호가 일치하지 않습니다.");
+        const error = await response.json();
+        throw new Error(error.message || "로그인 실패");
     }
 
     return await response.json();
