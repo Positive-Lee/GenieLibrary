@@ -4,6 +4,7 @@ import com.aivle.Bookapp.domain.Book;
 import com.aivle.Bookapp.domain.User;
 import com.aivle.Bookapp.exception.BookNotFoundException;
 import com.aivle.Bookapp.repository.BookRepository;
+import com.aivle.Bookapp.repository.ReviewRepository;
 import com.aivle.Bookapp.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -18,6 +19,7 @@ import java.util.List;
 public class BookService {
     private final BookRepository bookRepository;
     private final UserRepository userRepository;
+    private final ReviewRepository reviewRepository;
 
     // 도서 전체 조회
     @Transactional(readOnly = true)
@@ -71,6 +73,7 @@ public class BookService {
     public void delete(Long id, Long userId) {
         Book existing = findById(id);
         checkId(existing, userId);
+        reviewRepository.deleteAll(reviewRepository.findByBook_Id(id));
         bookRepository.delete(existing);
     }
 
