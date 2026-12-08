@@ -1,131 +1,483 @@
+/* ========================================
+   Genie Library - MyPage
+   ======================================== */
+
 .mypage {
+    --mp-primary: var(--theme-primary, #603984);
+    --mp-primary-hover: var(--theme-primary-hover, #4e2d6c);
+    --mp-border: var(--theme-border, #e7dfec);
+    --mp-text: #30213b;
+    --mp-muted: #8b7e95;
+    --mp-light: #f5eff9;
+
     box-sizing: border-box;
-    width: min(480px, calc(100% - 32px));
-    margin: 48px auto;
-    padding: clamp(24px, 5vw, 36px);
-    border: 1px solid var(--theme-border, #e7dfec);
-    border-radius: 18px;
-    background: #fff;
+    width: min(1000px, calc(100% - 40px));
+    margin: 44px auto 64px;
+    padding: 0;
+    color: var(--mp-text);
+    background: transparent;
 }
 
-.mypage h1 {
-    margin: 0 0 28px;
-    color: #30213b;
-    font-size: 24px;
+.mypage *,
+.mypage *::before,
+.mypage *::after {
+    box-sizing: border-box;
+}
+
+/* ========================================
+   페이지 제목
+   ======================================== */
+
+.mypage .mypage-header {
+    margin-bottom: 28px;
+    padding: 0 2px;
+}
+
+.mypage .mypage-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: #9279a8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.mypage .mypage-header h1 {
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    color: var(--mp-text);
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1.4;
+    letter-spacing: -0.045em;
+}
+
+.mypage .mypage-header p {
+    margin: 0;
+    color: var(--mp-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   전체 레이아웃
+   ======================================== */
+
+.mypage .mypage-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.mypage .mypage-account {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 18px;
+}
+
+/* ========================================
+   프로필 카드
+   ======================================== */
+
+.mypage .mypage-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 25px;
+    border-radius: 18px;
+    background: linear-gradient(
+            120deg,
+            #603984 0%,
+            #79539b 55%,
+            #9879b4 100%
+    );
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(96, 57, 132, 0.13);
+}
+
+.mypage .mypage-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.17);
+    color: #fff;
+    font-size: 25px;
     font-weight: 700;
 }
 
-.mypage form {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+.mypage .mypage-profile-info {
+    min-width: 0;
 }
 
-.mypage form label {
+.mypage .mypage-profile-info h2 {
+    margin: 0 0 5px;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+}
+
+.mypage .mypage-profile-info p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+}
+
+/* ========================================
+   공통 카드
+   ======================================== */
+
+.mypage .mypage-card {
+    min-width: 0;
+    margin: 0;
+    padding: 25px;
+    border: 1px solid var(--mp-border);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(56, 32, 72, 0.035);
+}
+
+.mypage .mypage-card h2 {
+    margin: 0 0 22px;
+    color: var(--mp-text);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+/* ========================================
+   회원 정보 및 비밀번호 입력
+   ======================================== */
+
+.mypage .mypage-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+}
+
+.mypage .mypage-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.mypage .mypage-field label {
     display: block;
-    margin-bottom: 7px;
+    margin: 0;
     color: #483950;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
 }
 
-.mypage form input {
+.mypage .mypage-field input {
     display: block;
-    box-sizing: border-box;
     width: 100%;
-    min-height: 44px;
-    margin: 0 0 18px;
-    padding: 10px 12px;
-    border: 1px solid var(--theme-border, #e7dfec);
+    min-width: 0;
+    min-height: 45px;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #e5ddea;
     border-radius: 9px;
-    background: #faf8fb;
-    color: #30213b;
+    background: #fff;
+    color: var(--mp-text);
     font: inherit;
+    font-size: 14px;
+    transition:
+            border-color 0.18s ease,
+            box-shadow 0.18s ease;
 }
 
-.mypage form p {
-    margin: 0 0 12px;
-    color: #a62d40;
-    font-size: 13px;
+.mypage .mypage-field input::placeholder {
+    color: #b2a7ba;
+    font-size: 12px;
 }
 
-.mypage form button {
+.mypage .mypage-field input:hover {
+    border-color: #cbb9d9;
+}
+
+.mypage .mypage-field input:focus {
+    outline: none;
+    border-color: #a88bc0;
+    box-shadow: 0 0 0 3px rgba(96, 57, 132, 0.08);
+}
+
+/* ========================================
+   공통 버튼
+   ======================================== */
+
+.mypage button {
+    font: inherit;
     cursor: pointer;
-    font: inherit;
+    transition:
+            background-color 0.18s ease,
+            border-color 0.18s ease,
+            color 0.18s ease;
 }
 
-.mypage form button[type="submit"] {
+.mypage button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.mypage button:focus-visible,
+.mypage a:focus-visible {
+    outline: 2px solid var(--mp-primary);
+    outline-offset: 3px;
+}
+
+/* 회원 정보 수정 버튼 */
+
+.mypage .mypage-btn-primary {
     width: 100%;
     min-height: 44px;
-    margin-top: 4px;
-    border: 0;
+    margin-top: 2px;
+    padding: 11px 16px;
+    border: 1px solid transparent;
     border-radius: 9px;
-    background: var(--theme-primary, #603984);
+    background: var(--mp-primary);
     color: #fff;
+    font-size: 13px;
     font-weight: 700;
 }
 
-.mypage form button[type="submit"]:hover {
-    background: var(--theme-primary-hover, #4e2d6c);
+.mypage .mypage-btn-primary:hover:not(:disabled) {
+    background: var(--mp-primary-hover);
 }
 
-.mypage form button[type="button"] {
-    justify-self: end;
-    min-height: 36px;
-    margin-top: 12px;
+/* 비밀번호 변경 버튼 */
+
+.mypage .mypage-btn-secondary {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 2px;
+    padding: 11px 16px;
+    border: 1px solid #e8ddef;
+    border-radius: 9px;
+    background: #f3edf8;
+    color: var(--mp-primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mypage .mypage-btn-secondary:hover:not(:disabled) {
+    border-color: #d9c6e7;
+    background: #eae0f3;
+}
+
+/* ========================================
+   오류 메시지
+   ======================================== */
+
+.mypage .mypage-error {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #f0d8de;
+    border-radius: 9px;
+    background: #fff5f6;
+    color: #a62d40;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   회원 탈퇴
+   ======================================== */
+
+.mypage .mypage-withdraw {
+    display: flex;
+    justify-content: flex-end;
     padding: 0 4px;
+}
+
+.mypage .mypage-btn-withdraw {
+    min-height: 30px;
+    padding: 4px 0;
     border: 0;
     background: transparent;
+    color: #ae7a84;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.mypage .mypage-btn-withdraw:hover:not(:disabled) {
     color: #a62d40;
-    font-size: 13px;
-}
-
-.mypage form button[type="button"]:hover {
     text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-.mypage form :is(input, button):focus-visible {
-    outline: 2px solid var(--theme-primary, #603984);
-    outline-offset: 2px;
+/* ========================================
+   북마크 카드
+   ======================================== */
+
+.mypage .bookmarks {
+    min-height: 420px;
+    padding: 26px;
+    background: linear-gradient(
+            160deg,
+            #fcf9fe 0%,
+            #fff 150px
+    );
 }
 
-/* 비밀번호 별도 */
-.mypage {
-    box-shadow: 0 8px 28px rgba(56, 32, 72, 0.06);
+.mypage .mypage-bookmark-header {
+    margin-bottom: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee7f2;
 }
 
-.mypage h1 {
-    margin-bottom: 20px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--theme-border, #e7dfec);
+.mypage .mypage-bookmark-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
 
-.mypage form input[name="nickname"] + label,
-.mypage form .mypage-field:has(input[name="currentPw"]) {
-    margin-top: 4px;
-    padding-top: 16px;
-    border-top: 1px solid var(--theme-border, #e7dfec);
+.mypage .mypage-bookmark-heading h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
 }
 
-.mypage form button[type="button"] {
-    margin-top: 6px;
+.mypage .mypage-bookmark-header p {
+    margin: 9px 0 0;
+    color: var(--mp-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.mypage .mypage-bookmark-count {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #f0e8f6;
+    color: var(--mp-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ========================================
+   북마크 빈 화면
+   ======================================== */
+
+.mypage .mypage-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 35px 10px;
+    text-align: center;
+}
+
+.mypage .mypage-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 22px;
+    border-radius: 50%;
+    background: #f3edf8;
+    color: #9879b4;
+}
+
+.mypage .mypage-empty h3 {
+    margin: 0 0 10px;
+    color: #493653;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.mypage .mypage-empty p {
+    margin: 0;
+    color: #9b8fa4;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mypage .mypage-browse-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 40px;
+    margin-top: 24px;
+    padding: 10px 19px;
+    border: 1px solid #d9c9e5;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--mp-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+            background-color 0.18s ease,
+            border-color 0.18s ease;
+}
+
+.mypage .mypage-browse-btn:hover {
+    border-color: #b99dcc;
+    background: #f5eff9;
+}
+
+/* ========================================
+   북마크 도서 목록
+   ======================================== */
+
+.mypage .mypage-bookmark-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .mypage .bookmark-row {
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-columns: 54px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--theme-border, #e9e0ef);
+    gap: 14px;
+    padding: 13px;
+    border: 1px solid #eee6f2;
+    border-radius: 12px;
+    background: #fff;
+    transition:
+            background-color 0.18s ease,
+            border-color 0.18s ease;
+}
+
+.mypage .bookmark-row:hover {
+    border-color: #ddcce8;
+    background: #fcf9fe;
 }
 
 .mypage .bookmark-cover {
     display: block;
-    width: 40px;
+    width: 54px;
     aspect-ratio: 2 / 3;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: 5px;
     background: #f1eaf6;
+    box-shadow: 0 2px 5px rgba(48, 33, 59, 0.08);
+    text-decoration: none;
 }
 
 .mypage .bookmark-cover img {
@@ -135,201 +487,144 @@
     object-fit: cover;
 }
 
+.mypage .mypage-cover-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    color: #ad9bb9;
+    font-size: 8px;
+    text-align: center;
+}
+
+.mypage .mypage-bookmark-info {
+    min-width: 0;
+}
+
 .mypage .bookmark-title {
-    color: #30213b;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: var(--mp-text);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 650;
+    line-height: 1.5;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.mypage .bookmark-title:hover {
+    color: var(--mp-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.mypage .mypage-bookmark-author {
+    margin: 5px 0 0;
+    color: #95889f;
+    font-size: 12px;
+    line-height: 1.4;
     overflow-wrap: anywhere;
 }
 
 .mypage .bookmark-remove {
     min-height: 32px;
-    padding: 4px 0 4px 8px;
-    border: 0;
-    background: transparent;
-    color: var(--theme-primary, #603984);
-    font: inherit;
-    font-size: 12px;
+    padding: 6px 10px;
+    border: 1px solid #e9dfef;
+    border-radius: 7px;
+    background: #f8f3fb;
+    color: var(--mp-primary);
+    font-size: 11px;
+    font-weight: 500;
     white-space: nowrap;
-    cursor: pointer;
 }
 
 .mypage .bookmark-remove:hover {
-    text-decoration: underline;
+    border-color: #d7c5e3;
+    background: #eee5f5;
 }
 
-/* 마이페이지 카드 배치 */
-.mypage {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    grid-template-rows: auto 1fr;
-    column-gap: 24px;
-    width: min(920px, calc(100% - 32px));
-    margin: 40px auto;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-}
+/* ========================================
+   반응형 - 태블릿 및 모바일
+   ======================================== */
 
-.mypage > h1,
-.mypage > form,
-.mypage > .bookmarks {
-    min-width: 0;
-    margin: 0;
-    border: 1px solid var(--theme-border, #e9e0ef);
-    background: #fff;
-}
-
-.mypage > h1 {
-    grid-column: 1;
-    grid-row: 1;
-    padding: 24px 24px 18px;
-    border-bottom: 0;
-    border-radius: 16px 16px 0 0;
-}
-
-.mypage > form {
-    grid-column: 1;
-    grid-row: 2;
-    align-self: start;
-    padding: 0 24px 20px;
-    border-top: 0;
-    border-radius: 0 0 16px 16px;
-}
-
-.mypage > .bookmarks {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: start;
-    padding: 24px;
-    border-radius: 16px;
-}
-
-.mypage .bookmarks > h2 {
-    margin: 0 0 16px;
-    color: #30213b;
-    font-size: 20px;
-}
-
-.mypage .bookmarks > p {
-    margin: 0;
-    color: #716479;
-    font-size: 14px;
-}
-
-.mypage .bookmarks > .bookmark-row:last-child {
-    border-bottom: 0;
-}
-
-@media (max-width: 760px) {
+@media (max-width: 800px) {
     .mypage {
+        width: min(560px, calc(100% - 32px));
+        margin: 30px auto 48px;
+    }
+
+    .mypage .mypage-layout {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto;
-        max-width: 520px;
-        margin: 24px auto;
+        gap: 22px;
     }
 
-    .mypage > .bookmarks {
-        grid-column: 1;
-        grid-row: 3;
-        margin-top: 20px;
+    .mypage .mypage-header {
+        margin-bottom: 22px;
+    }
+
+    .mypage .mypage-header h1 {
+        font-size: 26px;
+    }
+
+    .mypage .bookmarks {
+        min-height: 360px;
     }
 }
 
-/* 마이페이지 카드와 제목 */
-.mypage > h1,
-.mypage > form,
-.mypage > .bookmarks {
-    border-color: #e9e0ef;
-}
+@media (max-width: 480px) {
+    .mypage {
+        width: calc(100% - 28px);
+        margin-top: 24px;
+    }
 
-.mypage > h1 {
-    padding-bottom: 20px;
-    letter-spacing: -0.035em;
-}
+    .mypage .mypage-card,
+    .mypage .mypage-profile {
+        padding: 20px;
+        border-radius: 15px;
+    }
 
-.mypage > .bookmarks {
-    background: linear-gradient(160deg, #faf6fd, #fff 130px);
-    box-shadow: 0 5px 18px rgb(56 32 72 / 5%);
-}
+    .mypage .mypage-header p {
+        font-size: 12px;
+    }
 
-.mypage .bookmarks > h2 {
-    margin-bottom: 14px;
-    letter-spacing: -0.025em;
-}
+    .mypage .mypage-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+    }
 
-/* 비밀번호 영역 */
-.mypage > form :is(h2, h3, h4) {
-    margin: 24px 0 14px;
-    padding-top: 20px;
-    border-top: 1px solid #ece4f1;
-    color: #3c2948;
-    font-size: 16px;
-    font-weight: 700;
-}
+    .mypage .mypage-profile-info h2 {
+        font-size: 19px;
+    }
 
-.mypage > form input:focus {
-    border-color: #a78bbb;
-    background: #fff;
-}
+    .mypage .bookmark-row {
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        gap: 9px;
+        padding: 10px;
+    }
 
-/* 비밀번호 변경 버튼 */
-.mypage > form button[type="button"] {
-    min-height: 38px;
-    padding: 0 14px;
-    border: 1px solid #e3d6ed;
-    border-radius: 8px;
-    background: #f7f1fb;
-    color: var(--theme-primary, #603984);
-    font-weight: 600;
-}
+    .mypage .bookmark-cover {
+        width: 44px;
+    }
 
-.mypage > form button[type="button"]:hover {
-    background: #efe5f6;
-    text-decoration: none;
-}
+    .mypage .bookmark-title {
+        font-size: 13px;
+    }
 
-/* 폼 맨 아래의 회원 탈퇴 */
-.mypage > form > button[type="button"]:last-child {
-    min-height: 32px;
-    margin-top: 10px;
-    padding-inline: 4px;
-    border: 0;
-    background: transparent;
-    color: #a62d40;
-    font-weight: 400;
-}
+    .mypage .bookmark-remove {
+        padding: 5px 7px;
+        font-size: 10px;
+    }
 
-.mypage > form > button[type="button"]:last-child:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
+    .mypage .mypage-empty h3 {
+        font-size: 14px;
+    }
 
-/* 북마크가 비어 있을 때 */
-.mypage .bookmarks > p {
-    padding: 24px 12px;
-    border: 1px dashed #e4d9ec;
-    border-radius: 10px;
-    background: #faf7fc;
-    text-align: center;
-}
-
-/* 표지가 있는 북마크 행 */
-.mypage .bookmarks > .bookmark-row,
-.mypage .bookmarks > .bookmark-row:last-child {
-    margin-top: 8px;
-    padding: 10px 12px;
-    border: 1px solid #eee6f2;
-    border-radius: 10px;
-    background: #fcfafd;
-}
-
-.mypage .bookmark-title {
-    text-decoration: none;
-}
-
-.mypage .bookmark-title:hover {
-    color: var(--theme-primary, #603984);
-    text-decoration: underline;
+    .mypage .mypage-empty p {
+        font-size: 12px;
+    }
 }
