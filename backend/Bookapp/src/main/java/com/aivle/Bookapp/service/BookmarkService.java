@@ -24,7 +24,7 @@ public class BookmarkService {
     public void add(String authorization, Long bookId){
         Long userId = tokenService.validateToken(authorization);
 
-        if(bookmarkRepository.existsByUserAndBook(userId, bookId)){
+        if(bookmarkRepository.existsByUser_idAndBook_id(userId, bookId)){
             return;
         }
 
@@ -41,7 +41,7 @@ public class BookmarkService {
     public void delete(String authorization, Long bookId){
         Long userId = tokenService.validateToken(authorization);
 
-        bookmarkRepository.deleteByUserAndBook(userId, bookId);
+        bookmarkRepository.deleteByUser_idAndBook_id(userId, bookId);
     }
 
     // 북마크 목록 조회
@@ -49,7 +49,7 @@ public class BookmarkService {
     public List<Book> findAll(String authorization) {
         Long userId = tokenService.validateToken(authorization);
 
-        return bookmarkRepository.findByUser(userId)
+        return bookmarkRepository.findByUser_Id(userId)
                 .stream()
                 .map(Bookmark::getBook)
                 .toList();

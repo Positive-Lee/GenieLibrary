@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface BookmarkRepository extends JpaRepository<Bookmark, Long> {
-    List<Bookmark> findByUser(Long userId);
-    boolean existsByUserAndBook(Long userId, Long bookId);
-    void deleteByUserAndBook(Long userId, Long bookId);
+    List<Bookmark> findByUser_Id(Long userId);
+    boolean existsByUser_idAndBook_id(Long userId, Long bookId);
+    void deleteByUser_idAndBook_id(Long userId, Long bookId);
 }
