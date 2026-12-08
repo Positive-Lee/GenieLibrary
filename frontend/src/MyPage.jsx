@@ -17,6 +17,8 @@ function MyPage({user, onUpdate, onLogout}) {
 
     const [error, setError] = useState("");
 
+    const [loading, setLoading] = useState(null);
+
     const handleChange = (e) => {
         setForm({
             ...form, [e.target.name]: e.target.value
@@ -26,6 +28,9 @@ function MyPage({user, onUpdate, onLogout}) {
     const handleUpdate = async (e) => {
         e.preventDefault();
         setError("");
+        if(loading) return;
+
+        setLoading("update");
 
         const data = {};
 
@@ -51,6 +56,8 @@ function MyPage({user, onUpdate, onLogout}) {
             });
         } catch(err) {
             setError(err.message);
+        } finally {
+            setLoading(null);
         }
     };
 
@@ -58,6 +65,10 @@ function MyPage({user, onUpdate, onLogout}) {
         setError("");
         console.log("현재 비밀번호 입력 여부:", !!form.currentPw);
         console.log("새 비밀번호 입력 여부:", !!form.pw);
+
+        if(loading) return;
+
+        setLoading("password");
 
         if(!form.currentPw || !form.pw) {
             setError("현재 비밀번호와 새 비밀번호를 입력해주세요.");
@@ -79,6 +90,8 @@ function MyPage({user, onUpdate, onLogout}) {
             onLogout();
         } catch(error){
             setError(error.message);
+        } finally {
+            setLoading(null);
         }
     }
 
@@ -86,6 +99,10 @@ function MyPage({user, onUpdate, onLogout}) {
         if(!window.confirm("정말 탈퇴하시겠습니까?")){
             return;
         }
+
+        if(loading) return;
+
+        setLoading("delete");
 
         if(!form.currentPw){
             setError("비밀번호를 입력해주세요.");
@@ -98,6 +115,8 @@ function MyPage({user, onUpdate, onLogout}) {
             onLogout();
         } catch(err) {
             setError(err.message);
+        } finally {
+            setLoading(null);
         }
     };
 
@@ -136,7 +155,7 @@ function MyPage({user, onUpdate, onLogout}) {
                 value={form.nickname}
                 onChange={handleChange}
                 required />
-                <button type="submit">회원 정보 수정</button>
+                <button type="submit" disabled={loading !== null}>{loading === "update" ? "수정 중" : "회원 정보 수정"}</button>
                 <h3>비밀번호 변경</h3>
                 <label>현재 비밀번호</label>
                 <input
