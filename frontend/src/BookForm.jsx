@@ -11,6 +11,11 @@ const COVER_SIZES = [
     { value: "768x1152", label: "작게 (768x1152)" },
 ];
 
+const GENRES = [
+    "소설", "동화", "호러", "SF", "판타지", "추리", "로맨스", "에세이", "교육", "기타"
+];
+
+
 // 입력칸별 글자 수 제한
 const LIMITS = {
     title: { min: 1, max: 50 },
@@ -19,7 +24,7 @@ const LIMITS = {
 };
 
 // 입력값을 검사
-const validateBook = (title, author, content) => {
+const validateBook = (title, author, content, genre) => {
     const errors = {};
 
     if (!title.trim()) errors.title = "제목을 입력하세요.";
@@ -31,6 +36,8 @@ const validateBook = (title, author, content) => {
     if (!content.trim()) errors.content = "줄거리를 입력하세요.";
     else if (content.trim().length < LIMITS.content.min) errors.content = `줄거리는 ${LIMITS.content.min}자 이상 입력하세요.`;
     else if (content.trim().length > LIMITS.content.max) errors.content = `줄거리는 ${LIMITS.content.max}자 이하로 입력하세요.`;
+
+    if(!genre) errors.genre = "장르를 선택하세요.";
 
     return errors;
 };
@@ -84,6 +91,7 @@ function BookForm() {
     const [title, setTitle] = useState("");
     const [author, setAuthor] = useState("");
     const [content, setContent] = useState("");
+    const [genre, setGenre] = useState("");
     
     // 표지 생성 옵션
     const [apiKey, setApiKey] = useState("");
@@ -111,7 +119,7 @@ function BookForm() {
 
     // 유효성 검사 실행 → 에러가 있으면 화면에 표시하고 false 반환
     const checkValid = () => {
-        const errors = validateBook(title, author, content);
+        const errors = validateBook(title, author, content, genre);
         setFieldErrors(errors);
         return Object.keys(errors).length === 0;
     };
@@ -208,6 +216,7 @@ function BookForm() {
     setError("");
 };
 
+
     // 등록 버튼
     const handleClick = async () => {
 
@@ -224,6 +233,7 @@ function BookForm() {
         const newBook = {
             title: title.trim(),
             author: author.trim(),
+            genre: genre,
             content: content.trim(),
             coverImageUrl,
             createdAt: new Date().toISOString(),
@@ -269,6 +279,26 @@ function BookForm() {
                     placeholder="글쓴이" />
                 <small> {author.length}/{LIMITS.author.max}</small>
                 {fieldErrors.author && <p style={{ color: "red" }}>{fieldErrors.author}</p>}
+            </div>
+
+            <div>
+                <select
+                name="genre"
+                value={genre}
+                onChange={(e) => {
+                    setGenre(e.target.value);
+                    clearFieldError("genre");
+                }} >
+                    <option value="">장르를 선택하세요.</option>
+
+                    {GENRES.map((g) => {
+                        <option key={g} value={g}>{g}</option>
+                    })}
+                </select>
+
+                {fieldErrors.genre && (
+                    <p style={{color: "red"}}>{fieldErrors.genre}</p>
+                )}
             </div>
 
             <div>
