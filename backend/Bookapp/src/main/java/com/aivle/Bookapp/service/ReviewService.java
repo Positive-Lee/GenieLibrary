@@ -84,4 +84,31 @@ public class ReviewService {
 
         reviewRepository.delete(review);
     }
+    // 리뷰 수정
+    @Transactional
+    public ReviewResponse update(Long reviewId, String content, Long userId) {
+
+        Review review = reviewRepository.findById(reviewId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "리뷰를 찾을 수 없습니다."));
+
+        // 본인이 작성한 리뷰인지 확인
+        if (!review.getUser().getId().equals(userId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "본인이 작성한 리뷰만 수정할 수 있습니다.");
+        }
+
+        // 빈 내용으로 수정하는 것 방지
+        if (content == null || content.isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "리뷰 내용을 입력해주세요.");
+        }
+
+        review.setContent(content.trim());
+
+        return new ReviewResponse(review);
+    }
+
 }

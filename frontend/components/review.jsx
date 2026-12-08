@@ -50,3 +50,28 @@ export async function deleteReview(reviewId) {
         throw new Error("리뷰 삭제 실패");
     }
 }
+// 리뷰 수정
+export async function updateReview(reviewId, content) {
+    const token = localStorage.getItem("accessToken");
+
+    if (!token) {
+        throw new Error("로그인이 필요합니다.");
+    }
+
+    const response = await fetch(`${API_URL}/${reviewId}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+            content: content.trim()
+        })
+    });
+
+    if (!response.ok) {
+        throw new Error("리뷰 수정 실패");
+    }
+
+    return await response.json();
+}

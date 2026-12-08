@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
-import { getReviews, createReview, deleteReview  } from "./review";
+import { getReviews, createReview, deleteReview, updateReview  } from "./review";
 
 function BookReview({ bookId, user }) {
     const [reviews, setReviews] = useState([]);
     const [content, setContent] = useState("");
+    const [editingId, setEditingId] = useState(null);
+    const [editContent, setEditContent] = useState("");
 
     // 리뷰 조회
     useEffect(() => {
@@ -67,6 +69,43 @@ function BookReview({ bookId, user }) {
             alert("리뷰 삭제에 실패했습니다.");
         }
     }
+    // 리뷰 수정 시작
+    function handleEdit(review) {
+        setEditingId(review.id);
+        setEditContent(review.content);
+    }
+
+    // 리뷰 수정 취소
+    function handleCancelEdit() {
+        setEditingId(null);
+        setEditContent("");
+    }
+
+    // 리뷰 수정 저장
+    async function handleSaveEdit(reviewId) {
+        if (!editContent.trim()) {
+            alert("리뷰 내용을 입력해주세요.");
+            return;
+        }
+
+        try {
+            const updatedReview = await updateReview(reviewId, editContent);
+
+            setReviews(prev =>
+                prev.map(review =>
+                    review.id === reviewId ? updatedReview : review
+                )
+            );
+
+            setEditingId(null);
+            setEditContent("");
+
+            alert("리뷰가 수정되었습니다.");
+        } catch (error) {
+            console.error("리뷰 수정 오류:", error);
+            alert("리뷰 수정에 실패했습니다.");
+        }
+    }
 
     return (
         <section className="book-review">
@@ -121,22 +160,58 @@ function BookReview({ bookId, user }) {
                             </span>
                         </div>
 
-                        <p>{review.content}</p>
+                        {editingId === review.id ? (
+                            <div className="review-edit-form">
+                                <textarea
+                                    value={editContent}
+                                    onChange={e => setEditContent(e.target.value)}
+                                    rows={4}
+                                />
 
-                        {user && String(review.userId) === String(user.id) && (
-                            <div className="review-actions">
-                                <button type="button" className="review-edit-btn">
-                                    수정
-                                </button>
-                                <button
-                                    type="button"
-                                    className="review-delete-btn"
-                                    onClick={() => handleDelete(review.id)}
-                                >
-                                    삭제
-                                </button>
+                                <div className="review-actions">
+                                    <button
+                                        type="button"
+                                        className="review-edit-btn"
+                                        onClick={() => handleSaveEdit(review.id)}
+                                    >
+                                        저장
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className="review-delete-btn"
+                                        onClick={handleCancelEdit}
+                                    >
+                                        취소
+                                    </button>
+                                </div>
                             </div>
+                        ) : (
+                            <p>{review.content}</p>
                         )}
+
+                        {user &&
+                            String(review.userId) === String(user.id) &&
+                            editingId !== review.id && (
+                                <div className="review-actions">
+                                    <button
+                                        type="button"
+                                        className="review-edit-btn"
+                                        onClick={() => handleEdit(review)}
+                                    >
+                                        수정
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className="review-delete-btn"
+                                        onClick={() => handleDelete(review.id)}
+                                    >
+                                        삭제
+                                    </button>
+                                </div>
+                            )
+                        }
                     </article>
                 ))}
             </div>

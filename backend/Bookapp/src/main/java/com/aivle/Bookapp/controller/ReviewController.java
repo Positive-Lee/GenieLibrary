@@ -69,4 +69,29 @@ public class ReviewController {
 
         reviewService.delete(id, userId);
     }
+    // 리뷰 수정
+    @PatchMapping("/{id}")
+    public ReviewResponse updateReview(
+            @PathVariable Long id,
+            @RequestBody Map<String, Object> request,
+            @RequestHeader(value = "Authorization", required = false)
+            String authorization
+    ) {
+        // 로그인 토큰으로 회원 ID 확인
+        Long userId = tokenService.validateToken(authorization);
+
+        Object contentValue = request.get("content");
+
+        if (!(contentValue instanceof String)
+                || ((String) contentValue).isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "리뷰 내용을 입력해주세요."
+            );
+        }
+
+        String content = ((String) contentValue).trim();
+
+        return reviewService.update(id, content, userId);
+    }
 }
