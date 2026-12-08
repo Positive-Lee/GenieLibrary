@@ -42,16 +42,70 @@ const validateBook = (title, author, content, genre) => {
     return errors;
 };
 
-// OpenAI 이미지 생성 프롬프트
-const makePrompt = (title, author, content) =>
-    `세로 2:3 비율의 책 표지 일러스트를 만들어 주세요.
+const CHAT_API_URL = "https://api.openai.com/v1/chat/completions";
+const TAG_MODEL = "gpt-4o-mini";   
+const TAG_COUNT = 8;
+
+// [프롬프트 1] 제목 + 장르 + 줄거리 → 표지 키워드 추천
+const makeTagPrompt = (title, genre, content) =>
+    `다음 책의 표지 이미지를 만들기 위한 키워드를 추천해 주세요.
 책 제목: "${title}"
-저자: ${author || "미상"}
+장르: ${genre || "미정"}
 줄거리: ${content}
-이야기의 분위기와 핵심 주제를 하나의 인상적인 이미지로 표현해 주세요.
-매번 구도, 색감, 화풍을 다르게 해서 서로 다른 느낌의 표지가 나오게 해 주세요.
+조건:
+- 표지 그림에 바로 쓸 수 있는 시각적인 키워드 ${TAG_COUNT}개
+- 분위기, 색감, 배경/장소, 핵심 소재, 그림 스타일을 골고루 섞기
+- 각 키워드는 2~10글자의 짧은 한국어 명사구, # 기호 없이
+- 반드시 {"tags": ["키워드1", "키워드2"]} 형식의 JSON으로만 답하기`;
+
+// [프롬프트 2] 제목 + 줄거리 + 태그 → 표지 이미지 
+const makeImagePrompt = (title, content, tags) =>
+    `세로 2:3 비율의 책 표지 일러스트를 만들어 주세요.
+줄거리: ${content}
+표지 키워드: ${tags.map((t) => `#${t}`).join(" ")}
+위 키워드를 모두 반영해서 이야기의 핵심을 하나의 인상적인 장면으로 표현해 주세요.
+후보마다 구도와 색감을 조금씩 다르게 해 주세요.
 한 장의 이미지에는 표지 하나만 그려 주세요.
-이미지 안에 글자, 문자, 워터마크는 넣지 마세요.`;
+
+[제목 표기 규칙 - 모든 후보에 똑같이 적용]
+- 이미지 맨 위쪽 가로 띠 영역(위에서부터 높이의 약 15%)에 책 제목 "${title}"을 한 번만 적어 주세요.
+- 가운데 정렬, 굵은 고딕체(산세리프), 흰색 글자, 글자 뒤에 반투명 검은색 가로 띠.
+- 한 줄로 적고 길면 두 줄까지만. 철자는 위에 적은 그대로 정확하게.
+- 제목 외의 글자(저자명, 부제, 해시태그, 로고, 워터마크)는 넣지 마세요.`;
+
+// 태그 추천 요청 (텍스트 AI)
+async function requestTags(apiKey, title, genre, content) {
+    const res = await fetch(CHAT_API_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+            model: TAG_MODEL,
+            messages: [{ role: "user", content: makeTagPrompt(title, genre, content) }],
+            response_format: { type: "json_object" },   // JSON으로만 답하게 강제
+        }),
+    });
+
+    if (res.status === 401) throw new Error("API Key가 올바르지 않아요.");
+    if (res.status === 429) throw new Error("요청이 많거나 사용 한도를 넘었어요. 잠시 후 다시 시도하세요.");
+    if (!res.ok) throw new Error(`태그 추천 실패 (${res.status})`);
+
+    const data = await res.json();
+    const text = data.choices?.[0]?.message?.content || "";
+
+    let tags;
+    try {
+        tags = JSON.parse(text).tags;
+    } catch {
+        throw new Error("추천 태그를 읽지 못했어요. 다시 시도하세요.");
+    }
+    if (!Array.isArray(tags) || tags.length === 0) throw new Error("추천 태그가 비어 있어요.");
+
+   
+    return [...new Set(tags.map((t) => String(t).replace(/^#/, "").trim()).filter(Boolean))].slice(0, TAG_COUNT);
+}
 
 // GPT Image 호출
 async function requestCovers(apiKey, prompt, quality, size) {
@@ -92,11 +146,17 @@ function BookForm() {
     const [author, setAuthor] = useState("");
     const [content, setContent] = useState("");
     const [genre, setGenre] = useState("");
-    
+
     // 표지 생성 옵션
     const [apiKey, setApiKey] = useState("");
     const [quality, setQuality] = useState("low");
     const [size, setSize] = useState("1024x1536");
+
+    // 표지 키워드(태그)
+    const [tags, setTags] = useState([]);
+    const [tagInput, setTagInput] = useState("");
+    const [tagLoading, setTagLoading] = useState(false);
+    const [tagBoxOpen, setTagBoxOpen] = useState(false);   // 다 지워도 상자는 남게
 
     // 생성된 후보 표지 목록
     const [candidates, setCandidates] = useState([]);
@@ -179,7 +239,55 @@ function BookForm() {
         e.target.value = "";
     };
 
-    // 표지 생성 버튼
+    // 1단계: AI 태그 추천
+    const handleRecommendTags = async () => {
+        if (!title.trim() || content.trim().length < LIMITS.content.min) {
+            checkValid();
+            setError("제목과 줄거리를 먼저 입력하세요.");
+            return;
+        }
+        if (!apiKey.trim()) {
+            setError("OpenAI API Key를 입력하세요.");
+            return;
+        }
+
+        setTagLoading(true);
+        setError("");
+        try {
+            const result = await requestTags(apiKey.trim(), title.trim(), genre, content.trim());
+            setTags(result);
+            setTagBoxOpen(true);
+        } catch (err) {
+            setError(err.message);
+            console.error(err);
+        } finally {
+            setTagLoading(false);
+        }
+    };
+
+    // 태그 삭제 (×)
+    const removeTag = (index) => {
+        setTags((prev) => prev.filter((_, i) => i !== index));
+    };
+
+    // 태그 직접 추가
+    const addTag = () => {
+        const value = tagInput.replace(/^#/, "").trim();
+        if (!value) return;
+        if (tags.includes(value)) {
+            setError("이미 있는 키워드예요.");
+            return;
+        }
+        if (tags.length >= 10) {
+            setError("키워드는 10개까지 넣을 수 있어요.");
+            return;
+        }
+        setTags((prev) => [...prev, value]);
+        setTagInput("");
+        setError("");
+    };
+
+    // 2단계: 태그로 표지 생성
     const handleGenerate = async () => {
         if (!checkValid()) {
             setError("입력 내용을 먼저 확인하세요.");
@@ -189,17 +297,21 @@ function BookForm() {
             setError("OpenAI API Key를 입력하세요.");
             return;
         }
+        if (tags.length === 0) {
+            setError("키워드를 먼저 추천받거나 추가하세요.");
+            return;
+        }
         if (!window.confirm(`표지 생성시에 OpenAI 사용 요금이 발생합니다.`)) {
             return;
         }
-   
+
         setLoading(true);
         setError("");
         setCandidates([]);
         setSelectedIndex(null);
 
         try {
-            const urls = await requestCovers(apiKey.trim(), makePrompt(title, author, content), quality, size);
+            const urls = await requestCovers(apiKey.trim(), makeImagePrompt(title.trim(), content.trim(), tags), quality, size);
             setCandidates(urls);
         } catch (err) {
             setError(err.message);
@@ -214,7 +326,7 @@ function BookForm() {
     setSelectedIndex(i);
     setUploadedImage("");
     setError("");
-};
+    };
 
 
     // 등록 버튼
@@ -380,9 +492,49 @@ function BookForm() {
                     </select>
                 </div>
                 <div>
-                    <button onClick={() => handleGenerate()} disabled={loading}>
-                        {loading ? "생성 중..." : candidates.length > 0 ? "다시 생성" : "표지생성"}</button>
+                    <button type="button" onClick={handleRecommendTags} disabled={loading || tagLoading}>
+                        {tagLoading ? "태그 추천 중..." : tagBoxOpen ? "태그 다시 추천" : "AI 태그 추천"}
+                    </button>
                 </div>
+
+                {tagBoxOpen && (
+                    <div className="tag-box">
+                        <div className="tag-box-header">
+                            <strong>AI 추천 표지 키워드</strong>
+                            <p>원하는 키워드는 남기고, 마음에 들지 않는 키워드는 삭제해 보세요.</p>
+                        </div>
+
+                        <div className="tag-list">
+                            {tags.map((t, i) => (
+                                <span key={t} className="tag-chip">
+                                    #{t}
+                                    <button type="button" onClick={() => removeTag(i)} aria-label={`${t} 삭제`}>×</button>
+                                </span>
+                            ))}
+                        </div>
+
+                        <div className="tag-add">
+                            <input
+                                value={tagInput}
+                                onChange={(e) => setTagInput(e.target.value)}
+                                onKeyDown={(e) => {
+                                    // 한글 조합 중 Enter는 무시 (글자 두 번 들어가는 문제 방지)
+                                    if (e.key === "Enter" && !e.nativeEvent.isComposing) addTag();
+                                }}
+                                maxLength={20}
+                                placeholder="추가할 키워드 입력" />
+                            <button type="button" onClick={addTag}>추가</button>
+                        </div>
+
+                        <button
+                            type="button"
+                            className="tag-generate-btn"
+                            onClick={() => handleGenerate()}
+                            disabled={loading || tags.length === 0}>
+                            {loading ? "생성 중..." : candidates.length > 0 ? "이 키워드로 다시 만들기" : "이 키워드로 표지 만들기"}
+                        </button>
+                    </div>
+                )}
 
                 {error && <p style={{ color: "red" }}>{error}</p>}
 

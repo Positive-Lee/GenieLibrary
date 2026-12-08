@@ -1,6 +1,6 @@
 import "./MyPage.css";
-import { useState, useEffect } from "react";
-import { updateUser, deleteUser } from "../components/auth";
+import { useState, useEffect, useRef } from "react";
+import { updateUser, deleteUser, uploadProfileImage, deleteProfileImage, getCurrentUser } from "../components/auth";
 import { getBookmarks, deleteBookmark } from "../components/bookmark";
 import { Link } from "react-router-dom";
 
@@ -18,6 +18,78 @@ function MyPage({ user, onUpdate, onLogout }) {
     const [bookmarkError, setBookmarkError] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(null);
+
+    // 프로필 사진 관리
+    const fileInputRef = useRef(null);
+    const [profileImageUrl, setProfileImageUrl] = useState(user.profileImageUrl || null);
+    const [imageFailed, setImageFailed] = useState(false);
+    const [profileError, setProfileError] = useState("");
+    const [profileMessage, setProfileMessage] = useState("");
+    const [profileLoading, setProfileLoading] = useState(true);
+
+    // 마이페이지 진입 시 서버에 저장된 최신 사진 조회
+    useEffect(() => {
+        let active = true;
+        setProfileLoading(true);
+        setProfileError("");
+        setProfileMessage("");
+        setImageFailed(false);
+        getCurrentUser()
+            .then(data => {
+                if (active) setProfileImageUrl(data.profileImageUrl || null);
+            })
+            .catch(err => {
+                if (active) setProfileError(err.message);
+            })
+            .finally(() => {
+                if (active) setProfileLoading(false);
+            });
+        return () => { active = false; };
+    }, [user.id]);
+
+    const handleProfileUpload = async (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = "";
+        if (!file || loading || profileLoading) return;
+        setProfileError("");
+        setProfileMessage("");
+        setLoading("profile-upload");
+        try {
+            const data = await uploadProfileImage(file);
+            setProfileImageUrl(data.profileImageUrl);
+            setImageFailed(false);
+            onUpdate({ ...user, profileImageUrl: data.profileImageUrl });
+            setProfileMessage("프로필 사진이 변경되었습니다.");
+        } catch (err) {
+            setProfileError(err.message);
+        } finally {
+            setLoading(null);
+        }
+    };
+
+    const handleProfileDelete = async () => {
+        if (loading || profileLoading || !profileImageUrl) return;
+        if (!window.confirm("프로필 사진을 삭제하시겠습니까?")) return;
+        setProfileError("");
+        setProfileMessage("");
+        setLoading("profile-delete");
+        try {
+            await deleteProfileImage();
+            setProfileImageUrl(null);
+            setImageFailed(false);
+            onUpdate({ ...user, profileImageUrl: null });
+            setProfileMessage("프로필 사진이 삭제되었습니다.");
+        } catch (err) {
+            setProfileError(err.message);
+        } finally {
+            setLoading(null);
+        }
+    };
+
+    const profileBusy = profileLoading || loading !== null;
+    const profileSrc = profileImageUrl
+        ? `http://localhost:8080${profileImageUrl}`
+        : null;
 
     // 입력값 변경
     const handleChange = (e) => {
@@ -56,6 +128,7 @@ function MyPage({ user, onUpdate, onLogout }) {
 
             onUpdate({
                 ...user,
+                profileImageUrl,
                 name: form.name,
                 nickname: form.nickname
             });
@@ -191,20 +264,50 @@ function MyPage({ user, onUpdate, onLogout }) {
                     {/* 프로필 카드 */}
                     <section className="mypage-profile">
 
-                        <div className="mypage-avatar">
-                            {(user.nickname || user.name || "G")
-                                .charAt(0)}
+                        <div className="mypage-avatar-wrap">
+                            <div className="mypage-avatar">
+                                {profileSrc && !imageFailed ? (
+                                    <img src={profileSrc} alt="프로필 사진"
+                                        onError={() => setImageFailed(true)} />
+                                ) : (user.nickname || user.name || "G").charAt(0)}
+                            </div>
+                            <input ref={fileInputRef} type="file"
+                                accept="image/jpeg,image/png" hidden
+                                onChange={handleProfileUpload} disabled={profileBusy} />
+                            <button type="button" className="mypage-camera-btn"
+                                aria-label="프로필 사진 선택" title="프로필 사진 선택"
+                                disabled={profileBusy}
+                                onClick={() => fileInputRef.current?.click()}>
+                                <svg width="17" height="17" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" strokeWidth="1.7"
+                                    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                    <path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+                                    <circle cx="12" cy="13" r="4" />
+                                </svg>
+                            </button>
                         </div>
-
                         <div className="mypage-profile-info">
-                            <h2>
-                                {user.nickname || user.name}님
-                            </h2>
-
+                            <h2>{user.nickname || user.name}님</h2>
                             <p>Genie Library 회원</p>
+                            <div className="mypage-profile-actions">
+                                <button type="button" disabled={profileBusy}
+                                    onClick={() => fileInputRef.current?.click()}>
+                                    {loading === "profile-upload" ? "업로드 중..." : profileImageUrl ? "사진 변경" : "프로필 사진 등록"}
+                                </button>
+                                {profileImageUrl && (
+                                    <button type="button" disabled={profileBusy} onClick={handleProfileDelete}>
+                                        {loading === "profile-delete" ? "삭제 중..." : "사진 삭제"}
+                                    </button>
+                                )}
+                            </div>
+                            <p className="mypage-profile-hint">JPG, PNG · 최대 5MB</p>
                         </div>
 
                     </section>
+
+                    {profileError && <p className="mypage-error" role="alert">{profileError}</p>}
+                    {profileMessage && <p className="mypage-profile-success" role="status">{profileMessage}</p>}
+                    {imageFailed && <p className="mypage-error" role="alert">프로필 사진을 불러오지 못했습니다.</p>}
 
                     {/* 회원 정보 수정 카드 */}
                     <section className="mypage-card">
