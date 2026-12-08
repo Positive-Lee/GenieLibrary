@@ -8,11 +8,14 @@ function Login({onLogin}) {
     const [pw, setPw] = useState("");
     const [error, setError] = useState("");
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(false);
 
     const handleLogin = async(e) => {
         e.preventDefault();
         
         setError("");
+        if(loading) return;
+        setLoading(true);
 
         try {
             const user = await login(email, pw);
@@ -20,6 +23,8 @@ function Login({onLogin}) {
             navigate("/");
         } catch (error) {
             setError(error.message);
+        } finally {
+          setLoading(false);
         }
     };
     return (
@@ -52,8 +57,8 @@ function Login({onLogin}) {
           />
 
           {error && <p style={{color: "red"}}>{error}</p>}
-          <button type="submit" className="login-button">
-            로그인
+          <button type="submit" className="login-button" disabled={loading}>
+            {loading ? "로그인 중..." : "로그인"}
           </button>
         </form>
 
