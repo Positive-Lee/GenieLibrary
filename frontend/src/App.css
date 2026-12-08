@@ -889,3 +889,68 @@ nav a[aria-current="page"] {
   order: 3;
   margin-inline-start: 12px;
 }
+/* 홈페이지 설정 */
+
+.library-header .header-auth a[href="/mypage"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #e6dcee;
+  border-radius: 999px;
+  background: #f8f4fb;
+  color: var(--theme-primary, #603984);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.library-header .header-auth a[href="/mypage"]::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.library-header .header-auth a[href="/mypage"]:hover,
+.library-header .header-auth a[href="/mypage"][aria-current="page"] {
+  border-color: #cbb6db;
+  background: #eee4f5;
+}
+
+.library-header .header-auth a[href="/mypage"]:focus-visible {
+  outline: 2px solid var(--theme-primary, #603984);
+  outline-offset: 3px;
+}
+
+.library-header,
+.navigation,
+.home-page {
+  box-sizing: border-box;
+  --layout-gutter: clamp(16px, 3vw, 32px);
+}
+
+.library-header,
+.navigation {
+  padding-inline: max(var(--layout-gutter), calc((100% - 1240px) / 2));
+}
+
+.home-page {
+  max-width: calc(1240px + 2 * var(--layout-gutter));
+  padding-inline: var(--layout-gutter);
+  padding-top: 32px;
+}
+
+.featured-sections {
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.featured-section {
+  box-shadow: 0 4px 16px rgba(56, 32, 72, 0.04);
+}
+
+.featured-books:has(> .book-card-link:only-child) {
+  grid-template-columns: minmax(0, 164px);
+}

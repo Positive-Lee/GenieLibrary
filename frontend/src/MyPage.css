@@ -87,3 +87,25 @@
     outline: 2px solid var(--theme-primary, #603984);
     outline-offset: 2px;
 }
+
+/* 비밀번호 별도 */
+.mypage {
+    box-shadow: 0 8px 28px rgba(56, 32, 72, 0.06);
+}
+
+.mypage h1 {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--theme-border, #e7dfec);
+}
+
+.mypage form input[name="nickname"] + label,
+.mypage form .mypage-field:has(input[name="currentPw"]) {
+    margin-top: 4px;
+    padding-top: 16px;
+    border-top: 1px solid var(--theme-border, #e7dfec);
+}
+
+.mypage form button[type="button"] {
+    margin-top: 6px;
+}

@@ -526,3 +526,13 @@
   color: var(--theme-muted, #665c6e);
 }
 
+/* 리뷰가 없을 때 표시되는 안내 문구 */
+.review-list > p.empty-review {
+  margin: 14px 0 0;
+  padding: 16px 12px 4px;
+  border-top: 1px solid #ece4f0;
+  color: #716479;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
