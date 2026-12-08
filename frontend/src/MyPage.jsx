@@ -183,9 +183,28 @@ function MyPage({user, onUpdate, onLogout}) {
                 )}
 
                 {bookmarks.map(book => (
-                    <div key={book.id}>
-                        <Link to={`/books/${book.id}`}>{book.title}</Link>
-                        <button onClick={() => handleRemoveBookmark(book.id)}>북마크 해제</button>
+                    <div className="bookmark-row" key={book.id}>
+                        <Link
+                            className="bookmark-cover"
+                            to={`/books/${book.id}`}
+                            aria-label={`${book.title} 상세 보기`}
+                        >
+                            {book.coverImageUrl && (
+                                <img src={book.coverImageUrl} alt="" loading="lazy" />
+                            )}
+                        </Link>
+
+                        <Link className="bookmark-title" to={`/books/${book.id}`}>
+                            {book.title}
+                        </Link>
+
+                        <button
+                            type="button"
+                            className="bookmark-remove"
+                            onClick={() => handleRemoveBookmark(book.id)}
+                        >
+                            북마크 해제
+                        </button>
                     </div>
                 ))}
             </section>
