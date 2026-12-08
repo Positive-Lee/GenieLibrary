@@ -536,3 +536,52 @@
   line-height: 1.6;
   text-align: center;
 }
+
+/* 리뷰 본문 */
+.book-content .book-detail .review-list :is(li, .review-item, .review-card) p {
+  margin: 10px 0 0;
+  color: #302638;
+  font-size: 16px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 리뷰 수정·삭제 */
+.book-detail .review-list .review-actions {
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.book-detail .review-list .review-actions
+:is(.review-edit-btn, .review-delete-btn) {
+  min-height: 32px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.book-detail .review-list .review-actions .review-edit-btn {
+  color: var(--theme-primary, #603984);
+}
+
+.book-detail .review-list .review-actions .review-delete-btn {
+  color: #a52b48;
+}
+
+.book-detail .review-list .review-actions
+:is(.review-edit-btn, .review-delete-btn):hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.book-detail .review-list .review-actions
+:is(.review-edit-btn, .review-delete-btn):focus-visible {
+  outline: 2px solid var(--theme-primary, #603984);
+  outline-offset: 2px;
+}
