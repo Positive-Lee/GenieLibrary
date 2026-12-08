@@ -236,3 +236,100 @@
         margin-top: 20px;
     }
 }
+
+/* 마이페이지 카드와 제목 */
+.mypage > h1,
+.mypage > form,
+.mypage > .bookmarks {
+    border-color: #e9e0ef;
+}
+
+.mypage > h1 {
+    padding-bottom: 20px;
+    letter-spacing: -0.035em;
+}
+
+.mypage > .bookmarks {
+    background: linear-gradient(160deg, #faf6fd, #fff 130px);
+    box-shadow: 0 5px 18px rgb(56 32 72 / 5%);
+}
+
+.mypage .bookmarks > h2 {
+    margin-bottom: 14px;
+    letter-spacing: -0.025em;
+}
+
+/* 비밀번호 영역 */
+.mypage > form :is(h2, h3, h4) {
+    margin: 24px 0 14px;
+    padding-top: 20px;
+    border-top: 1px solid #ece4f1;
+    color: #3c2948;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mypage > form input:focus {
+    border-color: #a78bbb;
+    background: #fff;
+}
+
+/* 비밀번호 변경 버튼 */
+.mypage > form button[type="button"] {
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid #e3d6ed;
+    border-radius: 8px;
+    background: #f7f1fb;
+    color: var(--theme-primary, #603984);
+    font-weight: 600;
+}
+
+.mypage > form button[type="button"]:hover {
+    background: #efe5f6;
+    text-decoration: none;
+}
+
+/* 폼 맨 아래의 회원 탈퇴 */
+.mypage > form > button[type="button"]:last-child {
+    min-height: 32px;
+    margin-top: 10px;
+    padding-inline: 4px;
+    border: 0;
+    background: transparent;
+    color: #a62d40;
+    font-weight: 400;
+}
+
+.mypage > form > button[type="button"]:last-child:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* 북마크가 비어 있을 때 */
+.mypage .bookmarks > p {
+    padding: 24px 12px;
+    border: 1px dashed #e4d9ec;
+    border-radius: 10px;
+    background: #faf7fc;
+    text-align: center;
+}
+
+/* 표지가 있는 북마크 행 */
+.mypage .bookmarks > .bookmark-row,
+.mypage .bookmarks > .bookmark-row:last-child {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 1px solid #eee6f2;
+    border-radius: 10px;
+    background: #fcfafd;
+}
+
+.mypage .bookmark-title {
+    text-decoration: none;
+}
+
+.mypage .bookmark-title:hover {
+    color: var(--theme-primary, #603984);
+    text-decoration: underline;
+}
