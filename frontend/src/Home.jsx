@@ -3,9 +3,14 @@ import { Link } from "react-router-dom";
 import { getBooks, searchBooks } from "../components/books";
 import { getReviews } from "../components/review";
 
+const GENRES = [
+  "소설", "동화", "호러", "SF", "판타지", "추리", "로맨스", "에세이", "교육", "기타"
+];
+
 function Home({ searchKeyword }) {
   const [books, setBooks] = useState([]);
   const [sortBy, setSortBy] = useState("latest");
+  const [selectdGenre, setSelectedGenre] = useState("all");
   const [reviewCounts, setReviewCounts] = useState({});
   const [reviewsLoading, setReviewsLoading] = useState(true);
 
@@ -184,7 +189,11 @@ function Home({ searchKeyword }) {
   // 전체 도서 목록 정렬
   // =========================
 
-  const sortedBooks = [...books].sort((a, b) => {
+  const filteredBooks = books.filter(book => 
+    selectdGenre === "all" || book.genre === selectdGenre
+  );
+
+  const sortedBooks = [...filteredBooks].sort((a, b) => {
     switch (sortBy) {
       // 추천순
       case "popular":
@@ -437,6 +446,17 @@ function Home({ searchKeyword }) {
           {/* 정렬 필터 */}
           <div className="sort-container">
             <select
+            className="sort-select"
+            value={selectdGenre}
+            onChange={(e) => setSelectedGenre(e.target.value)}
+            aria-label="도서 장르">
+              <option value="all">전체 장르</option>
+
+              {GENRES.map(g => (
+                <option key={g} value={g}>{g}</option>
+              ))}
+            </select>
+            <select
               className="sort-select"
               value={sortBy}
               onChange={(e) =>
@@ -481,7 +501,9 @@ function Home({ searchKeyword }) {
           </div>
         ) : (
           <p className="empty-books">
-            {searchKeyword
+            {selectdGenre !== "all"
+            ? "해장 장르의 도서가 없습니다"
+            : searchKeyword
               ? "검색 결과가 없습니다."
               : "등록된 도서가 없습니다."}
           </p>
