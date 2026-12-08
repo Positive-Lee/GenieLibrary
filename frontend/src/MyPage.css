@@ -1,0 +1,89 @@
+.mypage {
+    box-sizing: border-box;
+    width: min(480px, calc(100% - 32px));
+    margin: 48px auto;
+    padding: clamp(24px, 5vw, 36px);
+    border: 1px solid var(--theme-border, #e7dfec);
+    border-radius: 18px;
+    background: #fff;
+}
+
+.mypage h1 {
+    margin: 0 0 28px;
+    color: #30213b;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.mypage form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.mypage form label {
+    display: block;
+    margin-bottom: 7px;
+    color: #483950;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mypage form input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    margin: 0 0 18px;
+    padding: 10px 12px;
+    border: 1px solid var(--theme-border, #e7dfec);
+    border-radius: 9px;
+    background: #faf8fb;
+    color: #30213b;
+    font: inherit;
+}
+
+.mypage form p {
+    margin: 0 0 12px;
+    color: #a62d40;
+    font-size: 13px;
+}
+
+.mypage form button {
+    cursor: pointer;
+    font: inherit;
+}
+
+.mypage form button[type="submit"] {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--theme-primary, #603984);
+    color: #fff;
+    font-weight: 700;
+}
+
+.mypage form button[type="submit"]:hover {
+    background: var(--theme-primary-hover, #4e2d6c);
+}
+
+.mypage form button[type="button"] {
+    justify-self: end;
+    min-height: 36px;
+    margin-top: 12px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: #a62d40;
+    font-size: 13px;
+}
+
+.mypage form button[type="button"]:hover {
+    text-decoration: underline;
+}
+
+.mypage form :is(input, button):focus-visible {
+    outline: 2px solid var(--theme-primary, #603984);
+    outline-offset: 2px;
+}

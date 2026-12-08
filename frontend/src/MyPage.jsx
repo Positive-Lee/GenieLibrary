@@ -1,3 +1,4 @@
+import "./MyPage.css";
 import {useState} from "react";
 import {updateUser, deleteUser} from "../components/auth";
 
