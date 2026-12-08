@@ -407,6 +407,10 @@
   color: #444444;
   overflow-wrap: anywhere;
 }
+.review-item p {
+    user-select: none;
+    cursor: default;
+}
 
 /* 모바일 */
 @media (max-width: 600px) {
