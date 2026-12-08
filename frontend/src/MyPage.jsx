@@ -1,6 +1,8 @@
 import "./MyPage.css";
-import {useState} from "react";
+import {useState, useEffect} from "react";
 import {updateUser, deleteUser} from "../components/auth";
+import { getBookmarks, deleteBookmark } from "../components/bookmark";
+import { Link } from "react-router-dom";
 
 function MyPage({user, onUpdate, onLogout}) {
     const [form, setForm] = useState({
@@ -10,6 +12,8 @@ function MyPage({user, onUpdate, onLogout}) {
         currentPw: "",
         pw: ""
     });
+
+    const [bookmarks, setBookmarks] = useState([]);
 
     const [error, setError] = useState("");
 
@@ -78,6 +82,24 @@ function MyPage({user, onUpdate, onLogout}) {
         }
     };
 
+    useEffect(() => {
+        getBookmarks()
+        .then(setBookmarks)
+        .catch(error => setError(err.message));
+    }, [user.id]);
+
+    async function handleRemoveBookmark(bookId) {
+        try{
+            await deleteBookmark(bookId);
+
+            setBookmarks(prev =>
+                prev.filter(book => book.id !== bookId)
+            );
+        } catch(error){
+            setError(error.message);
+        }
+    }
+
     return (
         <div className="mypage">
             <h1>마이페이지</h1>
@@ -113,6 +135,20 @@ function MyPage({user, onUpdate, onLogout}) {
                 <button type="submit">회원 정보 수정</button>
                 <button type="button" onClick={handleDelete}>회원 탈퇴</button>
             </form>
+            <section className="bookmarks">
+                <h2>북마크 목록</h2>
+
+                {bookmarks.length === 0 && (
+                    <p>북마크한 도서가 없습니다.</p>
+                )}
+
+                {bookmarks.map(book => (
+                    <div key={book.id}>
+                        <Link to={`/book/${book.id}`}>{book.title}</Link>
+                        <button onClick={() => handleRemoveBookmark(book.id)}>북마크 해제</button>
+                    </div>
+                ))}
+            </section>
         </div>
     )
 }

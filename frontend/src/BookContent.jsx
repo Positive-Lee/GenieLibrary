@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getBook, deleteBook, toggleRecommend, getRecommendStatus, toggleNotRecommend, getNotRecommendStatus } from "../components/books";
 import BookReview from '../components/BookReview';
+import {getBookmarks, addBookmark, deleteBookmark} from "../components/bookmark";
 
 
 function BookContent({user}) {
@@ -19,6 +20,8 @@ function BookContent({user}) {
 
   const [notRecommended, setNotRecommended] = useState(false);
   const [notRecommendReady, setNotRecommendReady] = useState(false);
+
+  const [bookmarked, setBookmarked] = useState(false);
 
   async function handleDelete() {
     if (!user) {
@@ -219,6 +222,40 @@ function BookContent({user}) {
 
     }, [id, user]);
 
+    useEffect(() => {
+      setBookmarked(false);
+
+      if (!user) return;
+
+      getBookmarks()
+      .then(data => {
+        setBookmarked(
+          data.some(book => book.id === Number(id))
+        );
+      })
+      .catch(console.error);
+    }, [id, user]);
+
+    async function handleBookmark() {
+      if(!user){
+        alert("로그인 후 이용할 수 있습니다.");
+        navigate("/login");
+        return;
+      }
+
+      try {
+        if(bookmarked) {
+          await deleteBookmark(id);
+        } else{
+          await addBookmark(id);
+        }
+
+        setBookmarked(prev => !prev);
+      } catch(error) {
+        alert(error.message);
+      }
+    }
+
   if (loading) return <p>도서 정보를 불러오는 중</p>
   if (error) return <p>오류: {error}</p>
   if (!book) return <p>도서를 찾을 수 없습니다.</p>;
@@ -275,6 +312,7 @@ function BookContent({user}) {
                 👎 {notRecommended ? "비추천 취소" : "비추천"}
                 {" "}{book.notRecommend ?? 0}
             </button>
+            <button onClick={handleBookmark}> {bookmarked ? "북마크 해제" : "북마크"}</button>
 
         </div>
 
