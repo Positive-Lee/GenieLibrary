@@ -28,7 +28,7 @@ public class ReviewController {
     // 리뷰 등록
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Review createReview(
+    public ReviewResponse createReview(
             @RequestBody Map<String, Object> request,
             @RequestHeader(value = "Authorization", required = false)
             String authorization
@@ -50,7 +50,9 @@ public class ReviewController {
         Long bookId = ((Number) bookIdValue).longValue();
         String content = ((String) contentValue).trim();
 
-        return reviewService.create(bookId, content, userId);
+        return new ReviewResponse(
+                reviewService.create(bookId, content, userId)
+        );
     }
     // 책별 리뷰 개수 조회
     @GetMapping("/counts")
