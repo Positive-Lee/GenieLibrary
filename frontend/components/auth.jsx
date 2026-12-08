@@ -87,4 +87,6 @@ export async function checkLogin() {
     if(!response.ok){
         throw new Error("인증 확인 실패");
     }
+
+    return true;
 }
