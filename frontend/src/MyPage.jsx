@@ -144,7 +144,7 @@ function MyPage({user, onUpdate, onLogout}) {
 
                 {bookmarks.map(book => (
                     <div key={book.id}>
-                        <Link to={`/book/${book.id}`}>{book.title}</Link>
+                        <Link to={`/books/${book.id}`}>{book.title}</Link>
                         <button onClick={() => handleRemoveBookmark(book.id)}>북마크 해제</button>
                     </div>
                 ))}
