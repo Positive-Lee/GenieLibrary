@@ -1,6 +1,8 @@
 package com.aivle.Bookapp.controller;
 
+import com.aivle.Bookapp.datatransfer.RecommendResponse;
 import com.aivle.Bookapp.domain.Book;
+import com.aivle.Bookapp.service.BookRecommendService;
 import com.aivle.Bookapp.service.BookService;
 import com.aivle.Bookapp.service.TokenService;
 import jakarta.validation.Valid;
@@ -17,6 +19,7 @@ public class BookController {
 
     private final BookService bookService;
     private final TokenService tokenService;
+    private final BookRecommendService bookRecommendService;
 
     // API-001 도서 전체 조회
     @GetMapping("/books")
@@ -60,9 +63,34 @@ public class BookController {
     }
 
     // API-008 도서 추천
-    @PatchMapping("/books/{id}/recommend")
+    /*@PatchMapping("/books/{id}/recommend")
     public Book recommend(@PathVariable Long id) {
         return bookService.recommend(id);
+    }*/
+    @PostMapping("/books/{id}/recommend")
+    public RecommendResponse toggleRecommend(
+            @PathVariable Long bookId,
+            @RequestHeader("Authorization") String authorization
+    ) {
+        // 토큰을 검증하고 로그인한 회원의 ID 추출
+        Long userId = tokenService.validateToken(authorization);
+
+        return bookRecommendService.toggleRecommend(
+                userId, bookId
+        );
+    }
+
+    @GetMapping("/books/{id}/recommend")
+    public RecommendResponse getRecommendStatus(
+            @PathVariable Long bookId,
+            @RequestHeader("Authorization") String authorization
+    ) {
+        // 토큰을 검증하고 로그인한 회원의 ID 추출
+        Long userId = tokenService.validateToken(authorization);
+
+        return bookRecommendService.getRecommendStatus(
+                userId, bookId
+        );
     }
 
     // API-009 도서 비추천
