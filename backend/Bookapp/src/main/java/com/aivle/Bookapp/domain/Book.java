@@ -26,6 +26,9 @@ public class  Book {
     @NotBlank(message = "저자를 입력해주세요.")
     private String author;
 
+    @Column(length = 30)
+    private String genre;
+
     @Column(columnDefinition = "TEXT")
     private String content;
 
