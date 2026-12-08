@@ -90,30 +90,27 @@ function BookContent({user}) {
         try {
             setRecommendLoading(true);
 
+            let data;
+
             if (type === "recommend") {
 
-                // 추천 등록 및 취소
-                const data = await toggleRecommend(id);
-
-                setRecommended(data.recommended);
-
-                setBook(prev => ({
-                    ...prev,
-                    recommend: data.recommend
-                }));
+                data = await toggleRecommend(id);
 
             } else {
 
-                // 비추천 등록 및 취소
-                const data = await toggleNotRecommend(id);
-
-                setNotRecommended(data.notRecommended);
-
-                setBook(prev => ({
-                    ...prev,
-                    notRecommend: data.notRecommend
-                }));
+                data = await toggleNotRecommend(id);
             }
+
+            // 추천·비추천 상태 동시 갱신
+            setRecommended(data.recommended);
+            setNotRecommended(data.notRecommended);
+
+            // 추천·비추천 개수 동시 갱신
+            setBook(prev => ({
+                ...prev,
+                recommend: data.recommend,
+                notRecommend: data.notRecommend
+            }));
 
         } catch (error) {
             console.error(error);
@@ -150,12 +147,11 @@ function BookContent({user}) {
                 setLoading(true);
                 setError(null);
 
-                // 추천 상태 초기화
+                // 상태 초기화
                 setRecommended(false);
-                setRecommendReady(false);
-
-                // 비추천 상태 초기화
                 setNotRecommended(false);
+
+                setRecommendReady(false);
                 setNotRecommendReady(false);
 
                 // 도서 정보 조회
@@ -166,51 +162,42 @@ function BookContent({user}) {
                 setBook(data);
 
                 if (user && data) {
-
-                    // 추천 상태 조회
                     try {
+
+                        // 추천·비추천 상태 동시 조회
                         const status = await getRecommendStatus(id);
 
                         if (cancelled) return;
 
                         setRecommended(status.recommended);
-
-                        setBook(prev => ({
-                            ...prev,
-                            recommend: status.recommend
-                        }));
-
-                        setRecommendReady(true);
-
-                    } catch (error) {
-                        console.error("추천 상태 조회 실패:", error);
-                    }
-
-                    // 비추천 상태 조회
-                    try {
-                        const status = await getNotRecommendStatus(id);
-
-                        if (cancelled) return;
-
                         setNotRecommended(status.notRecommended);
 
                         setBook(prev => ({
                             ...prev,
+                            recommend: status.recommend,
                             notRecommend: status.notRecommend
                         }));
 
+                        setRecommendReady(true);
                         setNotRecommendReady(true);
 
                     } catch (error) {
-                        console.error("비추천 상태 조회 실패:", error);
+                        console.error(
+                            "추천·비추천 상태 조회 실패:",
+                            error
+                        );
                     }
                 }
 
             } catch (error) {
-                if (!cancelled) setError(error.message);
+                if (!cancelled) {
+                    setError(error.message);
+                }
 
             } finally {
-                if (!cancelled) setLoading(false);
+                if (!cancelled) {
+                    setLoading(false);
+                }
             }
         }
 
