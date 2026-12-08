@@ -194,7 +194,15 @@ function MyPage({user, onUpdate, onLogout}) {
                             aria-label={`${book.title} 상세 보기`}
                         >
                             {book.coverImageUrl && (
-                                <img src={book.coverImageUrl} alt="" loading="lazy" />
+                                <img
+                                    src={
+                                        book.coverImageUrl.startsWith("/images/covers/")
+                                            ? `http://localhost:8080${book.coverImageUrl}`
+                                            : book.coverImageUrl
+                                    }
+                                    alt=""
+                                    loading="lazy"
+                                />
                             )}
                         </Link>
 
