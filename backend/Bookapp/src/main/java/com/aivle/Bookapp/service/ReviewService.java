@@ -68,4 +68,20 @@ public class ReviewService {
 
         return counts;
     }
+    // 리뷰 삭제
+    @Transactional
+    public void delete(Long reviewId, Long userId) {
+
+        Review review = reviewRepository.findById(reviewId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "리뷰를 찾을 수 없습니다."));
+
+        // 로그인한 회원이 리뷰 작성자인지 확인
+        if (!review.getUser().getId().equals(userId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN, "본인이 작성한 리뷰만 삭제할 수 있습니다.");
+        }
+
+        reviewRepository.delete(review);
+    }
 }

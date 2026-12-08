@@ -57,4 +57,16 @@ public class ReviewController {
     public Map<Long, Long> getReviewCounts() {
         return reviewService.countReviewsByBook();
     }
+    // 리뷰 삭제
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteReview(
+            @PathVariable Long id,
+            @RequestHeader(value = "Authorization", required = false)
+            String authorization
+    ) {
+        Long userId = tokenService.validateToken(authorization);
+
+        reviewService.delete(id, userId);
+    }
 }

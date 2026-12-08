@@ -31,3 +31,22 @@ export async function createReview(review) {
 
     return await response.json();
 }
+// 리뷰 삭제
+export async function deleteReview(reviewId) {
+    const token = localStorage.getItem("accessToken");
+
+    if (!token) {
+        throw new Error("로그인이 필요합니다.");
+    }
+
+    const response = await fetch(`${API_URL}/${reviewId}`, {
+        method: "DELETE",
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("리뷰 삭제 실패");
+    }
+}

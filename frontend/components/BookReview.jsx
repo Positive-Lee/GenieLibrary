@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getReviews, createReview } from "./review";
+import { getReviews, createReview, deleteReview  } from "./review";
 
 function BookReview({ bookId, user }) {
     const [reviews, setReviews] = useState([]);
@@ -43,6 +43,28 @@ function BookReview({ bookId, user }) {
         } catch (error) {
             alert("리뷰 등록 실패");
             console.error(error);
+        }
+    }
+    // 리뷰 삭제
+    async function handleDelete(reviewId) {
+        const confirmed = window.confirm(
+            "정말 이 리뷰를 삭제하시겠습니까?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+            await deleteReview(reviewId);
+
+            // 삭제된 리뷰를 화면 목록에서도 제거
+            setReviews(prev =>
+                prev.filter(review => review.id !== reviewId)
+            );
+
+            alert("리뷰가 삭제되었습니다.");
+        } catch (error) {
+            console.error("리뷰 삭제 오류:", error);
+            alert("리뷰 삭제에 실패했습니다.");
         }
     }
 
@@ -106,7 +128,11 @@ function BookReview({ bookId, user }) {
                                 <button type="button" className="review-edit-btn">
                                     수정
                                 </button>
-                                <button type="button" className="review-delete-btn">
+                                <button
+                                    type="button"
+                                    className="review-delete-btn"
+                                    onClick={() => handleDelete(review.id)}
+                                >
                                     삭제
                                 </button>
                             </div>
