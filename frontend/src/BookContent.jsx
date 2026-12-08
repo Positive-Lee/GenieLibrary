@@ -36,17 +36,18 @@ function BookContent({user}) {
     async function handleVote(type) {
       if (!book) return;
 
+      if (!user) {
+          alert("로그인 후 이용할 수 있습니다.");
+          navigate("/login");
+          return;
+        }
+
       try {
           const path = type === "recommend" ? "recommend" : "not-recommend";
           const res = await fetch(`http://localhost:8080/books/${id}/${path}`, {
           method: "PATCH",
         });
 
-        if (!user) {
-          alert("로그인 후 이용할 수 있습니다.");
-          navigate("/login");
-          return;
-        }
         if (!res.ok) {
           const message = await res.text();
           console.error("PATCH 실패:", res.status, message);
