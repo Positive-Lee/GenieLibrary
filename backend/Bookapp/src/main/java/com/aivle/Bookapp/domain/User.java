@@ -41,6 +41,11 @@ public class User {
     @NotBlank(message = "닉네임은 필수입니다.")
     private String nickname;
 
+    // 프로필 이미지 경로
+    @Column(length = 500)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private String profileImageUrl;
+
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private LocalDateTime createdAt;
 
