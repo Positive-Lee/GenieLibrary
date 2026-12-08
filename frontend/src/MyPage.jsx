@@ -96,18 +96,20 @@ function MyPage({user, onUpdate, onLogout}) {
     }
 
     const handleDelete = async () => {
-        if(!window.confirm("정말 탈퇴하시겠습니까?")){
-            return;
-        }
+        setError("");
 
         if(loading) return;
-
-        setLoading("delete");
 
         if(!form.currentPw){
             setError("비밀번호를 입력해주세요.");
             return;
         }
+
+        if(!window.confirm("정말 탈퇴하시겠습니까?")){
+            return;
+        }
+
+        setLoading("delete")
 
         try{
             await deleteUser(form.currentPw);
@@ -155,7 +157,7 @@ function MyPage({user, onUpdate, onLogout}) {
                 value={form.nickname}
                 onChange={handleChange}
                 required />
-                <button type="submit" disabled={loading !== null}>{loading === "update" ? "수정 중" : "회원 정보 수정"}</button>
+                <button type="submit" disabled={loading !== null}>{loading === "update" ? "수정 중..." : "회원 정보 수정"}</button>
                 <h3>비밀번호 변경</h3>
                 <label>현재 비밀번호</label>
                 <input
@@ -171,9 +173,11 @@ function MyPage({user, onUpdate, onLogout}) {
                 value={form.pw}
                 onChange={handleChange}
                 />
-                <button type="button" onClick={handlePasswordUpdate}>비밀번호 변경</button>
+                <button type="button" onClick={handlePasswordUpdate} disabled={loading !== null}>
+                    {loading === "password" ? "변경 중..." : "비밀번호 변경"}
+                </button>
                 {error && <p>{error}</p>}
-                <button type="button" onClick={handleDelete}>회원 탈퇴</button>
+                <button type="button" onClick={handleDelete} disabled={loading !== null}>{loading === "delete" ? "처리 중..." : "회원 탈퇴"}</button>
             </form>
             <section className="bookmarks">
                 <h2>북마크 목록</h2>
