@@ -305,6 +305,20 @@ function Home({ searchKeyword }) {
           {/* 뒷면: 책 미리보기 */}
           <div className="genie-card-back">
 
+          {/* 현재 책의 표지를 뒷면 배경으로 사용 */}
+          {book.coverImageUrl && (
+            <div
+              className="genie-preview-background"
+              style={{
+                backgroundImage: `url("${
+                  book.coverImageUrl.startsWith("/images/covers/")
+                    ? `http://localhost:8080${book.coverImageUrl}`
+                    : book.coverImageUrl
+                }")`
+              }}
+            />
+          )}
+
             <span className="genie-preview-label">
               ✨ GENIE BOOK PREVIEW
             </span>

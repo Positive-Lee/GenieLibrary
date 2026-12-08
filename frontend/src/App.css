@@ -1090,4 +1090,33 @@ nav a[aria-current="page"] {
     transition: none;
   }
 }
+/* 뒷면의 표지 배경과 글자를 분리 */
+.genie-card-back {
+  isolation: isolate;
+  background: #f0e7f7;
+}
 
+/* 책 표지를 흐릿하게 표시 */
+.genie-preview-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-size: cover;
+  background-position: center;
+
+  filter: blur(10px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* 표지 위에 반투명 흰색 막 */
+.genie-card-back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
