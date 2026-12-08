@@ -13,10 +13,16 @@ export async function getReviews(bookId) {
 
 // 리뷰 등록
 export async function createReview(review) {
+    const token = localStorage.getItem("accessToken");
+
+        if (!token) {
+            throw new Error("로그인 토큰이 없습니다.");
+        }
     const response = await fetch(API_URL, {
         method: "POST",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
         },
         body: JSON.stringify(review)
     });

@@ -55,7 +55,7 @@ function Home({ searchKeyword }) {
       try {
 
         const response = await fetch(
-          "http://localhost:8080/reviews"
+          "http://localhost:8080/reviews/counts"
         );
 
         if (!response.ok) {
@@ -64,20 +64,12 @@ function Home({ searchKeyword }) {
 
         const data = await response.json();
 
-        if (!Array.isArray(data)) {
-          throw new Error("리뷰 데이터 형식이 올바르지 않습니다.");
+        if (data === null || typeof data !== "object" || Array.isArray(data)) {
+          throw new Error("리뷰 개수 데이터 형식이 올바르지 않습니다.");
         }
 
-        const counts = {};
-
-        data.forEach((review) => {
-          const bookId = String(review.bookId);
-
-          counts[bookId] = (counts[bookId] || 0) + 1;
-        });
-
         if (!cancelled) {
-          setReviewCounts(counts);
+          setReviewCounts(data);
         }
       } catch (error) {
         console.error("리뷰 조회 오류:", error);

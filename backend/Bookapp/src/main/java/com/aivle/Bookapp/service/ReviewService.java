@@ -1,17 +1,19 @@
 package com.aivle.Bookapp.service;
-import com.aivle.Bookapp.domain.Review;
-import org.springframework.transaction.annotation.Transactional;
-import java.util.List;
-import com.aivle.Bookapp.repository.ReviewRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+
 import com.aivle.Bookapp.domain.Book;
+import com.aivle.Bookapp.domain.Review;
 import com.aivle.Bookapp.domain.User;
 import com.aivle.Bookapp.repository.BookRepository;
+import com.aivle.Bookapp.repository.ReviewRepository;
 import com.aivle.Bookapp.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-
+import java.util.Map;
+import java.util.HashMap;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -21,13 +23,16 @@ public class ReviewService {
     private final BookRepository bookRepository;
     private final UserRepository userRepository;
 
+    // 특정 도서의 리뷰 조회
     @Transactional(readOnly = true)
     public List<Review> findByBookId(Long bookId) {
         return reviewRepository.findByBook_Id(bookId);
     }
+
     // 리뷰 등록
     @Transactional
     public Review create(Long bookId, String content, Long userId) {
+
         Book book = bookRepository.findById(bookId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "도서를 찾을 수 없습니다."));
@@ -42,5 +47,20 @@ public class ReviewService {
         review.setContent(content);
 
         return reviewRepository.save(review);
+    }
+
+    // 책별 리뷰 개수 조회
+    @Transactional(readOnly = true)
+    public Map<Long, Long> countReviewsByBook() {
+        Map<Long, Long> counts = new HashMap<>();
+
+        for (Object[] row : reviewRepository.countReviewsByBook()) {
+            Long bookId = (Long) row[0];
+            Long count = (Long) row[1];
+
+            counts.put(bookId, count);
+        }
+
+        return counts;
     }
 }
