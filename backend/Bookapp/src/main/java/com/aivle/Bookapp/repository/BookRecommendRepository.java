@@ -3,6 +3,7 @@ package com.aivle.Bookapp.repository;
 import com.aivle.Bookapp.domain.BookRecommend;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface BookRecommendRepository
@@ -17,4 +18,6 @@ public interface BookRecommendRepository
     );
 
     long countByBookId(Long bookId);
+
+    List<BookRecommend> findByBook_Id(Long bookId);   // ★
 }

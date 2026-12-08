@@ -9,4 +9,5 @@ public interface BookmarkRepository extends JpaRepository<Bookmark, Long> {
     List<Bookmark> findByUser_Id(Long userId);
     boolean existsByUser_idAndBook_id(Long userId, Long bookId);
     void deleteByUser_idAndBook_id(Long userId, Long bookId);
+    List<Bookmark> findByBook_Id(Long bookId);   // ★
 }
