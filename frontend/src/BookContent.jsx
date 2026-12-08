@@ -264,6 +264,7 @@ function BookContent({user}) {
 
         <h3>{book.title}</h3>
         <p>저자: {book.author}</p>
+        <p>장르: {book.genre || "미분류"}</p>
 
         <div className="book-description">
           <h4>도서 소개</h4>

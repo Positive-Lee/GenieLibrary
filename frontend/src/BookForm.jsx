@@ -291,9 +291,9 @@ function BookForm() {
                 }} >
                     <option value="">장르를 선택하세요.</option>
 
-                    {GENRES.map((g) => {
+                    {GENRES.map((g) => (
                         <option key={g} value={g}>{g}</option>
-                    })}
+                    ))}
                 </select>
 
                 {fieldErrors.genre && (
