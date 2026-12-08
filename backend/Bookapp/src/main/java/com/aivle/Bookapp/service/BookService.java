@@ -65,6 +65,10 @@ public class BookService {
             existing.setAuthor(book.getAuthor());
         }
 
+        if (book.getGenre() != null) {
+            existing.setGenre(book.getGenre());
+        }
+
         if (book.getContent() != null) {
             existing.setContent(book.getContent());
         }
