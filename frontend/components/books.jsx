@@ -83,3 +83,75 @@ export async function searchBooks(keyword) {
 
   return await response.json();
 }
+
+// 도서 추천 등록 및 취소
+export async function toggleRecommend(id) {
+    const response = await fetch(`${API_URL}/${id}/recommend`, {
+        method: "POST",
+        headers: authHeader()
+    });
+
+    if (!response.ok) {
+        throw new Error("도서 추천 처리 실패");
+    }
+
+    return await response.json();
+}
+
+// 도서 추천 상태 조회
+export async function getRecommendStatus(id) {
+    const response = await fetch(`${API_URL}/${id}/recommend`, {
+        method: "GET",
+        headers: authHeader()
+    });
+
+    if (!response.ok) {
+        const message = await response.text();
+
+        console.error("HTTP 상태 코드:", response.status);
+        console.error("서버 오류 내용:", message);
+
+        throw new Error("추천 상태 조회 실패");
+    }
+
+    return await response.json();
+}
+
+// 도서 비추천 등록 및 취소
+export async function toggleNotRecommend(id) {
+    const response = await fetch(
+        `${API_URL}/${id}/not-recommend`,
+        {
+            method: "POST",
+            headers: authHeader()
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("도서 비추천 처리 실패");
+    }
+
+    return await response.json();
+}
+
+// 도서 비추천 상태 조회
+export async function getNotRecommendStatus(id) {
+    const response = await fetch(
+        `${API_URL}/${id}/not-recommend`,
+        {
+            method: "GET",
+            headers: authHeader()
+        }
+    );
+
+    if (!response.ok) {
+        const message = await response.text();
+
+        console.error("HTTP 상태 코드:", response.status);
+        console.error("서버 오류 내용:", message);
+
+        throw new Error("비추천 상태 조회 실패");
+    }
+
+    return await response.json();
+}

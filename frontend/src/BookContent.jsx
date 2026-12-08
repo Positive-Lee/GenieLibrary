@@ -1,7 +1,7 @@
 import './BookContent.css';
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { getBook, deleteBook } from "../components/books";
+import { getBook, deleteBook, toggleRecommend, getRecommendStatus, toggleNotRecommend, getNotRecommendStatus } from "../components/books";
 import BookReview from '../components/BookReview';
 
 
@@ -12,6 +12,13 @@ function BookContent({user}) {
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const [recommended, setRecommended] = useState(false);
+  const [recommendLoading, setRecommendLoading] = useState(false);
+  const [recommendReady, setRecommendReady] = useState(false);
+
+  const [notRecommended, setNotRecommended] = useState(false);
+  const [notRecommendReady, setNotRecommendReady] = useState(false);
 
   async function handleDelete() {
     if (!user) {
@@ -33,7 +40,7 @@ function BookContent({user}) {
       }
     }
 
-    async function handleVote(type) {
+    /*async function handleVote(type) {
       if (!book) return;
 
       if (!user) {
@@ -60,9 +67,61 @@ function BookContent({user}) {
         console.error(error);
         alert("추천·비추천 저장에 실패했습니다.");
       }
+    }*/
+
+    async function handleVote(type) {
+        if (!book) return;
+
+        if (!user) {
+            alert("로그인 후 이용할 수 있습니다.");
+            navigate("/login");
+            return;
+        }
+
+        if (recommendLoading) return;
+
+        if (type === "recommend" && !recommendReady) return;
+
+        if (type === "notRecommend" && !notRecommendReady) return;
+
+        try {
+            setRecommendLoading(true);
+
+            if (type === "recommend") {
+
+                // 추천 등록 및 취소
+                const data = await toggleRecommend(id);
+
+                setRecommended(data.recommended);
+
+                setBook(prev => ({
+                    ...prev,
+                    recommend: data.recommend
+                }));
+
+            } else {
+
+                // 비추천 등록 및 취소
+                const data = await toggleNotRecommend(id);
+
+                setNotRecommended(data.notRecommended);
+
+                setBook(prev => ({
+                    ...prev,
+                    notRecommend: data.notRecommend
+                }));
+            }
+
+        } catch (error) {
+            console.error(error);
+            alert("추천·비추천 저장에 실패했습니다.");
+
+        } finally {
+            setRecommendLoading(false);
+        }
     }
     
-  useEffect(() => {
+  /*useEffect(() => {
     async function fetchBook() {
       try {
         setLoading(true);
@@ -78,7 +137,87 @@ function BookContent({user}) {
     }
 
     fetchBook();
-  }, [id]);
+  }, [id]);*/
+
+    useEffect(() => {
+        let cancelled = false;
+
+        async function fetchBook() {
+            try {
+                setLoading(true);
+                setError(null);
+
+                // 추천 상태 초기화
+                setRecommended(false);
+                setRecommendReady(false);
+
+                // 비추천 상태 초기화
+                setNotRecommended(false);
+                setNotRecommendReady(false);
+
+                // 도서 정보 조회
+                const data = await getBook(id);
+
+                if (cancelled) return;
+
+                setBook(data);
+
+                if (user && data) {
+
+                    // 추천 상태 조회
+                    try {
+                        const status = await getRecommendStatus(id);
+
+                        if (cancelled) return;
+
+                        setRecommended(status.recommended);
+
+                        setBook(prev => ({
+                            ...prev,
+                            recommend: status.recommend
+                        }));
+
+                        setRecommendReady(true);
+
+                    } catch (error) {
+                        console.error("추천 상태 조회 실패:", error);
+                    }
+
+                    // 비추천 상태 조회
+                    try {
+                        const status = await getNotRecommendStatus(id);
+
+                        if (cancelled) return;
+
+                        setNotRecommended(status.notRecommended);
+
+                        setBook(prev => ({
+                            ...prev,
+                            notRecommend: status.notRecommend
+                        }));
+
+                        setNotRecommendReady(true);
+
+                    } catch (error) {
+                        console.error("비추천 상태 조회 실패:", error);
+                    }
+                }
+
+            } catch (error) {
+                if (!cancelled) setError(error.message);
+
+            } finally {
+                if (!cancelled) setLoading(false);
+            }
+        }
+
+        fetchBook();
+
+        return () => {
+            cancelled = true;
+        };
+
+    }, [id, user]);
 
   if (loading) return <p>도서 정보를 불러오는 중</p>
   if (error) return <p>오류: {error}</p>
@@ -103,7 +242,7 @@ function BookContent({user}) {
           <p>{book.content}</p>
         </div>
 
-        <div className="book-votes">
+        {/*<div className="book-votes">
           <button onClick={() => handleVote("recommend")}>
             👍 추천 {book.recommend ?? 0}
           </button>
@@ -111,6 +250,32 @@ function BookContent({user}) {
           <button onClick={() => handleVote("notRecommend")}>
             👎 비추천 {book.notRecommend ?? 0}
           </button>
+        </div>*/}
+
+        <div className="book-votes">
+
+            <button
+                onClick={() => handleVote("recommend")}
+                disabled={
+                    recommendLoading ||
+                    (!!user && !recommendReady)
+                }
+            >
+                👍 {recommended ? "추천 취소" : "추천"}
+                {" "}{book.recommend ?? 0}
+            </button>
+
+            <button
+                onClick={() => handleVote("notRecommend")}
+                disabled={
+                    recommendLoading ||
+                    (!!user && !notRecommendReady)
+                }
+            >
+                👎 {notRecommended ? "비추천 취소" : "비추천"}
+                {" "}{book.notRecommend ?? 0}
+            </button>
+
         </div>
 
         <div className="book-actions">

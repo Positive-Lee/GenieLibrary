@@ -1,7 +1,9 @@
 package com.aivle.Bookapp.controller;
 
+import com.aivle.Bookapp.datatransfer.NotRecommendResponse;
 import com.aivle.Bookapp.datatransfer.RecommendResponse;
 import com.aivle.Bookapp.domain.Book;
+import com.aivle.Bookapp.service.BookNotRecommendService;
 import com.aivle.Bookapp.service.BookRecommendService;
 import com.aivle.Bookapp.service.BookService;
 import com.aivle.Bookapp.service.TokenService;
@@ -20,6 +22,7 @@ public class BookController {
     private final BookService bookService;
     private final TokenService tokenService;
     private final BookRecommendService bookRecommendService;
+    private final BookNotRecommendService bookNotRecommendService;
 
     // API-001 도서 전체 조회
     @GetMapping("/books")
@@ -67,7 +70,7 @@ public class BookController {
     public Book recommend(@PathVariable Long id) {
         return bookService.recommend(id);
     }*/
-    @PostMapping("/books/{id}/recommend")
+    @PostMapping("/books/{bookId}/recommend")
     public RecommendResponse toggleRecommend(
             @PathVariable Long bookId,
             @RequestHeader("Authorization") String authorization
@@ -80,7 +83,7 @@ public class BookController {
         );
     }
 
-    @GetMapping("/books/{id}/recommend")
+    @GetMapping("/books/{bookId}/recommend")
     public RecommendResponse getRecommendStatus(
             @PathVariable Long bookId,
             @RequestHeader("Authorization") String authorization
@@ -94,9 +97,34 @@ public class BookController {
     }
 
     // API-009 도서 비추천
-    @PatchMapping("/books/{id}/not-recommend")
+    /*@PatchMapping("/books/{id}/not-recommend")
     public Book notRecommend(@PathVariable Long id) {
         return bookService.notRecommend(id);
+    }*/
+    @PostMapping("/books/{bookId}/not-recommend")
+    public NotRecommendResponse toggleNotRecommend(
+            @PathVariable Long bookId,
+            @RequestHeader("Authorization") String authorization
+    ) {
+        // 토큰을 검증하고 로그인한 회원의 ID 추출
+        Long userId = tokenService.validateToken(authorization);
+
+        return bookNotRecommendService.toggleNotRecommend(
+                userId, bookId
+        );
+    }
+
+    @GetMapping("/books/{bookId}/not-recommend")
+    public NotRecommendResponse getNotRecommendStatus(
+            @PathVariable Long bookId,
+            @RequestHeader("Authorization") String authorization
+    ) {
+        // 토큰을 검증하고 로그인한 회원의 ID 추출
+        Long userId = tokenService.validateToken(authorization);
+
+        return bookNotRecommendService.getNotRecommendStatus(
+                userId, bookId
+        );
     }
 
 }
