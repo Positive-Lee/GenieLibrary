@@ -114,10 +114,10 @@ function BookContent({user}) {
         </div>
 
         <div className="book-actions">
-          {user && (
+          {user && user.id === book.user?.id && (
             <button onClick={() => navigate(`/books/${id}/edit`)}>수정</button>
           )}
-          {user && (
+          {user && user.id === book.user?.id && (
             <button onClick={handleDelete}>삭제</button>
           )}
         </div>
