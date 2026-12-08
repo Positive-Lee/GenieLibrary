@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
@@ -131,6 +132,7 @@ public class AuthService {
     }
 
     // 회원 탈퇴
+    @Transactional
     public void delete(String authorization, String pw){
         Long id = tokenService.validateToken(authorization);
 
@@ -140,7 +142,11 @@ public class AuthService {
         if(pw == null || !passwordService.matches(pw, user.getPw())){
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "비밀번호가 일치하지 않습니다.");
         }
-        userRepository.deleteById(id);
+        user.setEmail("deleted_" + id + "@withdrawn.com");
+        user.setName("알 수 없음");
+        user.setNickname("알 수 없음#" + id);
+        user.setPw(passwordService.encode(java.util.UUID.randomUUID().toString()));
+        userRepository.save(user);
         tokenService.removeToken(authorization);
         
     }

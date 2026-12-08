@@ -23,14 +23,14 @@ public class BookmarkController {
     // 북마크 추가
     @PostMapping("/{bookId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void add(@RequestHeader("Authorization") String authorization, @PathVariable Long book_id){
+    public void add(@RequestHeader("Authorization") String authorization, @PathVariable("bookId") Long book_id){
         bookmarkService.add(authorization, book_id);
     }
 
     // 북마크 삭제
     @DeleteMapping("/{bookId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@RequestHeader("Authorization") String authorization, @PathVariable Long bookId){
+    public void delete(@RequestHeader("Authorization") String authorization, @PathVariable("bookId") Long bookId){
         bookmarkService.delete(authorization, bookId);
     }
 
