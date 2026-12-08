@@ -20,22 +20,26 @@ import java.util.Map;
 public class AuthController {
     private final AuthService authService;
 
+    // 회원 가입
     @PostMapping("/signup")
     @ResponseStatus(HttpStatus.CREATED)
     public void signup(@Valid @RequestBody SignupRequest request){
         authService.signup(request);
     }
 
+    // 로그인
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request){
         return authService.login(request);
     }
 
+    // 회원 정보
     @GetMapping("/me")
     public LoginResponse me(@RequestHeader(value = "Authorization", required = false) String authorization){
         return authService.me(authorization);
     }
 
+    // 로그 아웃
     @PostMapping("/logout")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void logout(@RequestHeader(value = "Authorization", required = false) String authorization){
@@ -48,12 +52,14 @@ public class AuthController {
                 .body(Map.of("message", e.getReason() == null ? "요청 실패" : e.getReason()));
     }
 
+    // 회원 정보 수정
     @PatchMapping("/me")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void update(@RequestHeader("Authorization") String authorization, @Valid @RequestBody UpdateRequest update){
         authService.update(authorization, update);
     }
 
+    // 회원 탈퇴
     @DeleteMapping("/me")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@RequestHeader("Authorization") String authorization, @RequestBody Map<String, String> request){

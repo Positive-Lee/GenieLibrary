@@ -130,6 +130,7 @@ public class AuthService {
         userRepository.save(user);
     }
 
+    // 회원 탈퇴
     public void delete(String authorization, String pw){
         Long id = tokenService.validateToken(authorization);
 
