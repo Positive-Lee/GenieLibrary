@@ -319,9 +319,7 @@ function Home({ searchKeyword }) {
             />
           )}
 
-            <span className="genie-preview-label">
-              ✨ GENIE BOOK PREVIEW
-            </span>
+            
 
             <h3>{book.title}</h3>
 
@@ -372,7 +370,15 @@ function Home({ searchKeyword }) {
               ))}
             </div>
 
-            <p className="genie-preview-hint">
+            <p
+              className="genie-preview-hint"
+              style={{
+                marginTop:
+                  status === "success" && reviews.length === 0
+                    ? "20px"
+                    : undefined
+              }}
+            >
               클릭하면 상세 페이지로 이동
             </p>
 
