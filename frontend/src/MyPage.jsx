@@ -35,14 +35,6 @@ function MyPage({user, onUpdate, onLogout}) {
             }
         }
 
-        if(form.pw){
-            data.pw = form.pw;
-        }
-
-        if(data.email || data.pw){
-            data.currentPw = form.currentPw;
-        }
-
         if(Object.keys(data).length === 0){
             setError("변경된 정보가 없습니다.");
             return;
@@ -52,16 +44,43 @@ function MyPage({user, onUpdate, onLogout}) {
             await updateUser(data);
             alert("회원 정보가 업데이트되었습니다.");
 
-            if(data.pw) {
-                alert("다시 로그인 해주세요.");
-                onLogout();
-            } else{
-                onUpdate({...user, name: form.name, nickname: form.nickname});
-            }
+            onUpdate({
+                ...user,
+                name: form.name,
+                nickname: form.nickname
+            });
         } catch(err) {
             setError(err.message);
         }
     };
+
+    const handlePasswordUpdate = async () => {
+        setError("");
+        console.log("현재 비밀번호 입력 여부:", !!form.currentPw);
+        console.log("새 비밀번호 입력 여부:", !!form.pw);
+
+        if(!form.currentPw || !form.pw) {
+            setError("현재 비밀번호와 새 비밀번호를 입력해주세요.");
+            return;
+        }
+
+        if(form.currentPw === form.pw){
+            setError("현재 비밀번호와 다른 비밀번호를 입력해주세요.");
+            return;
+        }
+
+        try {
+            await updateUser({
+                currentPw: form.currentPw,
+                pw: form.pw
+            });
+
+            alert("비밀번호가 변경되었습니다. 다시 로그인해주세요.");
+            onLogout();
+        } catch(error){
+            setError(error.message);
+        }
+    }
 
     const handleDelete = async () => {
         if(!window.confirm("정말 탈퇴하시겠습니까?")){
@@ -117,6 +136,8 @@ function MyPage({user, onUpdate, onLogout}) {
                 value={form.nickname}
                 onChange={handleChange}
                 required />
+                <button type="submit">회원 정보 수정</button>
+                <h3>비밀번호 변경</h3>
                 <label>현재 비밀번호</label>
                 <input
                 type="password"
@@ -131,8 +152,8 @@ function MyPage({user, onUpdate, onLogout}) {
                 value={form.pw}
                 onChange={handleChange}
                 />
+                <button type="button" onClick={handlePasswordUpdate}>비밀번호 변경</button>
                 {error && <p>{error}</p>}
-                <button type="submit">회원 정보 수정</button>
                 <button type="button" onClick={handleDelete}>회원 탈퇴</button>
             </form>
             <section className="bookmarks">
