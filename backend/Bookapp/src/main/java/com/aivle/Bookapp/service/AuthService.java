@@ -50,14 +50,14 @@ public class AuthService {
 
         User user = userRepository.findByEmail(login.getEmail())
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED, "이메일 또는 비밀번호가 일치하지 않습니다."
+                        HttpStatus.UNAUTHORIZED, "이메일이 존재하지 않습니다."
                 ));
 
         System.out.println("비밀번호 일치 여부: " +
                 passwordService.matches(login.getPw(), user.getPw()));
 
         if(!passwordService.matches(login.getPw(), user.getPw())) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "이메일 또는 비밀번호가 일치하지 않습니다.");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "비밀번호가 일치하지 않습니다.");
         }
 
         String token = tokenService.createToken(user.getId());
