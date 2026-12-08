@@ -1,7 +1,7 @@
-
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { getBooks, searchBooks } from "../components/books";
+import { getReviews } from "../components/review";
 
 function Home({ searchKeyword }) {
   const [books, setBooks] = useState([]);
@@ -9,6 +9,71 @@ function Home({ searchKeyword }) {
   const [reviewCounts, setReviewCounts] = useState({});
   const [reviewsLoading, setReviewsLoading] = useState(true);
 
+    // 책 카드 뒷면에 표시할 리뷰
+  const [previewReviews, setPreviewReviews] = useState({});
+  const [previewStatus, setPreviewStatus] = useState({});
+
+  // 불필요한 리뷰 API 중복 호출 방지
+  const requestedReviews = useRef(new Set());
+  const previewTimer = useRef(null);
+
+  // 마우스를 일정 시간 올린 경우에만 리뷰 조회
+  const handlePreviewEnter = (bookId) => {
+    clearTimeout(previewTimer.current);
+
+    const key = String(bookId);
+
+    if (requestedReviews.current.has(key)) return;
+
+    previewTimer.current = setTimeout(async () => {
+      if (requestedReviews.current.has(key)) return;
+
+      requestedReviews.current.add(key);
+
+      setPreviewStatus(prev => ({
+        ...prev,
+        [key]: "loading"
+      }));
+
+      try {
+        const data = await getReviews(bookId);
+
+        const latestReviews = (Array.isArray(data) ? data : [])
+          .sort((a, b) =>
+            new Date(b.createdAt || 0) -
+            new Date(a.createdAt || 0)
+          )
+          .slice(0, 3);
+
+        setPreviewReviews(prev => ({
+          ...prev,
+          [key]: latestReviews
+        }));
+
+        setPreviewStatus(prev => ({
+          ...prev,
+          [key]: "success"
+        }));
+      } catch (error) {
+        console.error("미리보기 리뷰 조회 실패:", error);
+
+        requestedReviews.current.delete(key);
+
+        setPreviewStatus(prev => ({
+          ...prev,
+          [key]: "error"
+        }));
+      }
+    }, 250);
+  };
+
+  const handlePreviewLeave = () => {
+    clearTimeout(previewTimer.current);
+  };
+
+  useEffect(() => {
+    return () => clearTimeout(previewTimer.current);
+  }, []);
   // =========================
   // 도서 데이터 불러오기
   // =========================
@@ -165,64 +230,137 @@ function Home({ searchKeyword }) {
   // 공통 도서 카드
   // =========================
 
-  const renderBookCard = (book, index, type = "normal") => (
+  const renderBookCard = (book, index, type = "normal") => {
+  const key = String(book.id);
+  const reviews = previewReviews[key] || [];
+  const status = previewStatus[key];
+
+  return (
     <Link
       key={book.id}
       to={`/books/${book.id}`}
-      className="book-card-link"
+      className="book-card-link genie-preview-link"
+      onMouseEnter={() => handlePreviewEnter(book.id)}
+      onMouseLeave={handlePreviewLeave}
     >
-      <article className="book-card">
+      <article className="book-card genie-preview-card">
 
-        {/* 베스트 도서 순위 */}
-        {type === "best" && (
-          <span className="book-rank">
-            TOP {index + 1}
-          </span>
-        )}
+        <div className="genie-card-inner">
 
-        {/* 신간 도서 표시 */}
-        {type === "new" && (
-          <span className="book-rank new-badge">
-            NEW
-          </span>
-        )}
+          {/* 앞면: 기존 책 카드 */}
+          <div className="genie-card-front">
 
-        {/* 도서 표지 */}
-        <div className="book-image">
-          {book.coverImageUrl ? (
-            <img
-              src={
-                book.coverImageUrl.startsWith("/images/covers/")
-                  ? `http://localhost:8080${book.coverImageUrl}`
-                  : book.coverImageUrl
-              }
-              alt={book.title}
-            />
-          ) : (
-            <span>표지 이미지 없음</span>
-          )}
-        </div>
+            {type === "best" && (
+              <span className="book-rank">
+                TOP {index + 1}
+              </span>
+            )}
 
-        {/* 도서 제목 */}
-        <h3>{book.title}</h3>
+            {type === "new" && (
+              <span className="book-rank new-badge">
+                NEW
+              </span>
+            )}
 
-        {/* 저자 */}
-        <p className="book-author">
-          {book.author}
-        </p>
+            <div className="book-image">
+              {book.coverImageUrl ? (
+                <img
+                  src={
+                    book.coverImageUrl.startsWith("/images/covers/")
+                      ? `http://localhost:8080${book.coverImageUrl}`
+                      : book.coverImageUrl
+                  }
+                  alt={book.title}
+                />
+              ) : (
+                <span>표지 이미지 없음</span>
+              )}
+            </div>
 
-        {/* 추천 / 비추천 / 리뷰 수 */}
-        <div className="book-reactions">
-          <span>👍 {book.recommend ?? 0}</span>
-          <span>👎 {book.notRecommend ?? 0}</span>
-          <span>
-            💬 {reviewCounts[String(book.id)] ?? 0}
-          </span>
+            <h3>{book.title}</h3>
+
+            <p className="book-author">
+              {book.author}
+            </p>
+
+            <div className="book-reactions">
+              <span>👍 {book.recommend ?? 0}</span>
+              <span>👎 {book.notRecommend ?? 0}</span>
+              <span>
+                💬 {reviewCounts[key] ?? 0}
+              </span>
+            </div>
+
+          </div>
+
+          {/* 뒷면: 책 미리보기 */}
+          <div className="genie-card-back">
+
+            <span className="genie-preview-label">
+              ✨ GENIE BOOK PREVIEW
+            </span>
+
+            <h3>{book.title}</h3>
+
+            <p className="genie-preview-author">
+              저자: {book.author}
+            </p>
+
+            <div className="genie-preview-section">
+              <h4>📖 줄거리</h4>
+
+              <p className="genie-preview-content">
+                {book.content || "등록된 줄거리가 없습니다."}
+              </p>
+            </div>
+
+            <div className="genie-preview-section">
+              <h4>💬 독자 리뷰</h4>
+
+              {status === "loading" && (
+                <p className="genie-preview-message">
+                  리뷰를 불러오는 중...
+                </p>
+              )}
+
+              {status === "error" && (
+                <p className="genie-preview-message">
+                  리뷰를 불러오지 못했습니다.
+                </p>
+              )}
+
+              {status === "success" && reviews.length === 0 && (
+                <p className="genie-preview-message">
+                  아직 작성된 리뷰가 없습니다.
+                </p>
+              )}
+
+              {status === "success" && reviews.map(review => (
+                <div
+                  className="genie-preview-review"
+                  key={review.id}
+                >
+                  <strong>
+                    {review.nickname ?? review.author ?? "익명"}
+                  </strong>
+
+                  <p>{review.content}</p>
+                </div>
+              ))}
+            </div>
+
+            <p className="genie-preview-hint">
+              클릭하면 상세 페이지로 이동
+            </p>
+
+          </div>
+
         </div>
 
       </article>
     </Link>
   );
+};
 
   return (
     <main className="home-page">

@@ -954,3 +954,140 @@ nav a[aria-current="page"] {
 .featured-books:has(> .book-card-link:only-child) {
   grid-template-columns: minmax(0, 164px);
 }
+/* =========================
+   Genie 3D 책 카드 미리보기
+========================= */
+
+/* 카드 앞뒷면을 같은 위치에 겹치기 */
+.genie-preview-card {
+  position: relative;
+  perspective: 1200px;
+  overflow: visible;
+}
+
+/* 회전하는 카드 내부 */
+.genie-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s ease;
+}
+
+/* 앞면과 뒷면 공통 */
+.genie-card-front,
+.genie-card-back {
+  width: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* 앞면: 기본 표시 */
+.genie-card-front {
+  position: relative;
+}
+
+/* 뒷면: 처음에는 숨김 */
+.genie-card-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+
+  padding: 12px;
+  overflow: auto;
+
+  background: #faf8fc;
+  border-radius: 10px;
+}
+
+/* 호버 시 확대 */
+.genie-preview-link:hover {
+  position: relative;
+  z-index: 20;
+}
+
+.genie-preview-link:hover .genie-preview-card {
+  transform: translateY(-5px) scale(1.5);
+  box-shadow: 0 15px 35px rgb(96 57 132 / 22%);
+}
+
+/* 호버 시 뒤집기 */
+.genie-preview-link:hover .genie-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* 기존 호버 transform 충돌 방지 */
+.genie-preview-card:hover {
+  transform: none;
+}
+
+/* 뒷면 글씨 */
+.genie-preview-label {
+  font-size: 10px;
+  color: #603984;
+  font-weight: 700;
+}
+
+.genie-card-back h3 {
+  margin: 10px 0 5px;
+  font-size: 15px;
+}
+
+.genie-preview-author {
+  font-size: 12px;
+  color: #665c6e;
+}
+
+.genie-preview-section {
+  margin-top: 12px;
+}
+
+.genie-preview-section h4 {
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+
+.genie-preview-content {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.genie-preview-review {
+  padding: 6px 0;
+  border-top: 1px solid #e9e0ef;
+}
+
+.genie-preview-review strong {
+  font-size: 11px;
+}
+
+.genie-preview-review p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+
+  margin: 4px 0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.genie-preview-message,
+.genie-preview-hint {
+  font-size: 11px;
+  color: #665c6e;
+}
+
+/* 회전을 줄이도록 설정한 사용자 배려 */
+@media (prefers-reduced-motion: reduce) {
+  .genie-card-inner,
+  .genie-preview-card {
+    transition: none;
+  }
+}
+
