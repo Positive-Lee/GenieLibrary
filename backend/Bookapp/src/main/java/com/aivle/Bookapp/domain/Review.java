@@ -32,6 +32,14 @@ public class Review {
     @NotBlank(message = "리뷰 내용을 입력해주세요.")
     private String content;
 
+    @Column(nullable = false, columnDefinition = "INTEGER DEFAULT 0")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private int recommend = 0;
+
+    @Column(nullable = false, columnDefinition = "INTEGER DEFAULT 0")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private int notRecommend = 0;
+
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private LocalDateTime createdAt;
 

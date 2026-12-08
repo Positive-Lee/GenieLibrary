@@ -1,6 +1,10 @@
 package com.aivle.Bookapp.controller;
 
+import com.aivle.Bookapp.datatransfer.ReviewNotRecommendResponse;
+import com.aivle.Bookapp.datatransfer.ReviewRecommendResponse;
 import com.aivle.Bookapp.domain.Review;
+import com.aivle.Bookapp.service.ReviewNotRecommendService;
+import com.aivle.Bookapp.service.ReviewRecommendService;
 import com.aivle.Bookapp.service.ReviewService;
 import com.aivle.Bookapp.service.TokenService;
 import lombok.RequiredArgsConstructor;
@@ -19,9 +23,13 @@ public class ReviewController {
     private final ReviewService reviewService;
     private final TokenService tokenService;
 
+    private final ReviewRecommendService reviewRecommendService;
+    private final ReviewNotRecommendService reviewNotRecommendService;
+
     // 특정 도서의 리뷰 조회
     @GetMapping
     public List<ReviewResponse> getReviews(@RequestParam Long bookId) {
+        System.out.println("리뷰 조회 요청 bookId: " + bookId);
         return reviewService.findByBookId(bookId);
     }
 
@@ -95,5 +103,61 @@ public class ReviewController {
         String content = ((String) contentValue).trim();
 
         return reviewService.update(id, content, userId);
+    }
+
+    // 리뷰 추천 등록 및 취소
+    @PostMapping("/{reviewId}/recommend")
+    public ReviewRecommendResponse toggleRecommend(
+            @PathVariable Long reviewId,
+            @RequestHeader(value = "Authorization", required = false)
+            String authorization
+    ) {
+        Long userId = tokenService.validateToken(authorization);
+
+        return reviewRecommendService.toggleRecommend(
+                userId, reviewId
+        );
+    }
+
+    // 리뷰 추천 상태 조회
+    @GetMapping("/{reviewId}/recommend")
+    public ReviewRecommendResponse getRecommendStatus(
+            @PathVariable Long reviewId,
+            @RequestHeader(value = "Authorization", required = false)
+            String authorization
+    ) {
+        Long userId = tokenService.validateToken(authorization);
+
+        return reviewRecommendService.getRecommendStatus(
+                userId, reviewId
+        );
+    }
+
+    // 리뷰 비추천 등록 및 취소
+    @PostMapping("/{reviewId}/not-recommend")
+    public ReviewNotRecommendResponse toggleNotRecommend(
+            @PathVariable Long reviewId,
+            @RequestHeader(value = "Authorization", required = false)
+            String authorization
+    ) {
+        Long userId = tokenService.validateToken(authorization);
+
+        return reviewNotRecommendService.toggleNotRecommend(
+                userId, reviewId
+        );
+    }
+
+    // 리뷰 비추천 상태 조회
+    @GetMapping("/{reviewId}/not-recommend")
+    public ReviewNotRecommendResponse getNotRecommendStatus(
+            @PathVariable Long reviewId,
+            @RequestHeader(value = "Authorization", required = false)
+            String authorization
+    ) {
+        Long userId = tokenService.validateToken(authorization);
+
+        return reviewNotRecommendService.getNotRecommendStatus(
+                userId, reviewId
+        );
     }
 }

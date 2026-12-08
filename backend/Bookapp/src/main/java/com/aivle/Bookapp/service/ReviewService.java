@@ -3,9 +3,7 @@ package com.aivle.Bookapp.service;
 import com.aivle.Bookapp.domain.Book;
 import com.aivle.Bookapp.domain.Review;
 import com.aivle.Bookapp.domain.User;
-import com.aivle.Bookapp.repository.BookRepository;
-import com.aivle.Bookapp.repository.ReviewRepository;
-import com.aivle.Bookapp.repository.UserRepository;
+import com.aivle.Bookapp.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -24,6 +22,9 @@ public class ReviewService {
     private final ReviewRepository reviewRepository;
     private final BookRepository bookRepository;
     private final UserRepository userRepository;
+
+    private final ReviewRecommendRepository recommendRepository;
+    private final ReviewNotRecommendRepository notRecommendRepository;
 
     // 특정 도서의 리뷰 조회
     @Transactional(readOnly = true)
@@ -69,7 +70,7 @@ public class ReviewService {
         return counts;
     }
     // 리뷰 삭제
-    @Transactional
+    /*@Transactional
     public void delete(Long reviewId, Long userId) {
 
         Review review = reviewRepository.findById(reviewId)
@@ -83,7 +84,33 @@ public class ReviewService {
         }
 
         reviewRepository.delete(review);
+    }*/
+    // 리뷰 삭제
+    @Transactional
+    public void delete(Long reviewId, Long userId) {
+
+        Review review = reviewRepository.findByIdForUpdate(reviewId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "리뷰를 찾을 수 없습니다."));
+
+        // 로그인한 회원이 리뷰 작성자인지 확인
+        if (!review.getUser().getId().equals(userId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "본인이 작성한 리뷰만 삭제할 수 있습니다.");
+        }
+
+        // 추가: 해당 리뷰의 추천 기록 삭제
+        recommendRepository.deleteByReviewId(reviewId);
+
+        // 추가: 해당 리뷰의 비추천 기록 삭제
+        notRecommendRepository.deleteByReviewId(reviewId);
+
+        // 기존 리뷰 삭제
+        reviewRepository.delete(review);
     }
+
     // 리뷰 수정
     @Transactional
     public ReviewResponse update(Long reviewId, String content, Long userId) {

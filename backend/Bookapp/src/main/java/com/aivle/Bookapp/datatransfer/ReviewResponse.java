@@ -13,6 +13,8 @@ public class ReviewResponse {
     private final Long userId;
     private final String nickname;
     private final String content;
+    private final int recommend;
+    private final int notRecommend;
     private final LocalDateTime createdAt;
     private final LocalDateTime updatedAt;
 
@@ -22,6 +24,8 @@ public class ReviewResponse {
         this.userId = review.getUser().getId();
         this.nickname = review.getUser().getNickname();
         this.content = review.getContent();
+        this.recommend = review.getRecommend();
+        this.notRecommend = review.getNotRecommend();
         this.createdAt = review.getCreatedAt();
         this.updatedAt = review.getUpdatedAt();
     }
