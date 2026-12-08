@@ -407,6 +407,12 @@
   color: #444444;
   overflow-wrap: anywhere;
 }
+/* 등록된 리뷰: 이름, 날짜, 내용 커서 방지 */
+.review-item .review-header,
+.review-item p {
+    user-select: none;
+    cursor: default;
+}
 
 /* 모바일 */
 @media (max-width: 600px) {
