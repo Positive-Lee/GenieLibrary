@@ -100,6 +100,17 @@ function BookReview({ bookId, user }) {
                         </div>
 
                         <p>{review.content}</p>
+
+                        {user && String(review.userId) === String(user.id) && (
+                            <div className="review-actions">
+                                <button type="button" className="review-edit-btn">
+                                    수정
+                                </button>
+                                <button type="button" className="review-delete-btn">
+                                    삭제
+                                </button>
+                            </div>
+                        )}
                     </article>
                 ))}
             </div>

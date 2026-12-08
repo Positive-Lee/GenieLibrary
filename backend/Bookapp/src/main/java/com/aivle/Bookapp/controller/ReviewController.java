@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import java.util.Map;
 import java.util.List;
-
+import com.aivle.Bookapp.datatransfer.ReviewResponse;
 
 @RestController
 @RequiredArgsConstructor
@@ -21,7 +21,7 @@ public class ReviewController {
 
     // 특정 도서의 리뷰 조회
     @GetMapping
-    public List<Review> getReviews(@RequestParam Long bookId) {
+    public List<ReviewResponse> getReviews(@RequestParam Long bookId) {
         return reviewService.findByBookId(bookId);
     }
 

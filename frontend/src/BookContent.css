@@ -207,20 +207,33 @@
   box-sizing: border-box;
 }
 
-/* 작성자 입력창 */
-.book-detail > :last-child input {
-  display: block;
-  width: 100%;
-  height: 46px;
-  padding: 0 16px;
+/* 리뷰 수정 / 삭제 버튼 */
+.review-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
 
-  background: #ffffff;
-  border: 1px solid #dddddd;
-  border-radius: 9px;
+.review-actions button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+}
 
-  font-family: inherit;
-  font-size: 14px;
-  box-sizing: border-box;
+.review-edit-btn {
+    background: #76578f;
+}
+
+.review-delete-btn {
+    background: #a52b48;
+}
+
+.review-actions button:hover {
+    opacity: 0.85;
 }
 
 /* 리뷰 내용 입력창 */

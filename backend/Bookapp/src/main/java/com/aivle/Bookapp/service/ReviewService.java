@@ -14,6 +14,8 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.List;
+import com.aivle.Bookapp.datatransfer.ReviewResponse;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -25,8 +27,11 @@ public class ReviewService {
 
     // 특정 도서의 리뷰 조회
     @Transactional(readOnly = true)
-    public List<Review> findByBookId(Long bookId) {
-        return reviewRepository.findByBook_Id(bookId);
+    public List<ReviewResponse> findByBookId(Long bookId) {
+        return reviewRepository.findByBook_Id(bookId)
+                .stream()
+                .map(ReviewResponse::new)
+                .collect(Collectors.toList());
     }
 
     // 리뷰 등록
