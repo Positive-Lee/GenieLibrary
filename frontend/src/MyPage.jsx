@@ -85,7 +85,7 @@ function MyPage({user, onUpdate, onLogout}) {
     useEffect(() => {
         getBookmarks()
         .then(setBookmarks)
-        .catch(error => setError(err.message));
+        .catch(error => setError(error.message));
     }, [user.id]);
 
     async function handleRemoveBookmark(bookId) {
