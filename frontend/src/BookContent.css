@@ -591,3 +591,40 @@
   outline: 2px solid var(--theme-primary, #603984);
   outline-offset: 2px;
 }
+
+/* 리뷰 추천 버튼 */
+.review-list .review-recommend-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 6px;
+  padding: 0 6px 0 2px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: #625b68;
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.review-list .review-recommend-btn svg {
+  flex-shrink: 0;
+}
+
+.review-list .review-recommend-btn:hover,
+.review-list .review-recommend-btn[aria-pressed="true"] {
+  color: var(--theme-primary, #603984);
+}
+
+.review-list .review-recommend-btn[aria-pressed="true"] {
+  font-weight: 700;
+}
+
+.review-list .review-recommend-btn:focus-visible {
+  outline: 2px solid var(--theme-primary, #603984);
+  outline-offset: 2px;
+}
