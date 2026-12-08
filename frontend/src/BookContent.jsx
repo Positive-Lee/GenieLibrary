@@ -252,7 +252,11 @@ function BookContent({user}) {
             <div className="book-detail">
         {book.coverImageUrl && (
           <img
-            src={book.coverImageUrl}
+            src={
+              book.coverImageUrl.startsWith("/images/covers/")
+                ? `http://localhost:8080${book.coverImageUrl}`
+                : book.coverImageUrl
+            }
             alt={`${book.title} 표지`}
             className="book-cover"
           />

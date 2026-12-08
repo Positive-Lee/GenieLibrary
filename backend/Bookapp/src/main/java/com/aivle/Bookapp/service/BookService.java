@@ -20,6 +20,7 @@ public class BookService {
     private final BookRepository bookRepository;
     private final UserRepository userRepository;
     private final ReviewRepository reviewRepository;
+    private final CoverImageService coverImageService;
 
     // 도서 전체 조회
     @Transactional(readOnly = true)
@@ -39,7 +40,12 @@ public class BookService {
     public Book create(Book book, Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+
         book.setUser(user);
+
+        String imagePath = coverImageService.save(book.getCoverImageUrl());
+        book.setCoverImageUrl(imagePath);
+
         return bookRepository.save(book);
     }
 
@@ -62,7 +68,8 @@ public class BookService {
         }
 
         if (book.getCoverImageUrl() != null) {
-            existing.setCoverImageUrl(book.getCoverImageUrl());
+            String imagePath = coverImageService.save(book.getCoverImageUrl());
+            existing.setCoverImageUrl(imagePath);
         }
 
         return bookRepository.save(existing);

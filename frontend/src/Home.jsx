@@ -191,7 +191,11 @@ function Home({ searchKeyword }) {
         <div className="book-image">
           {book.coverImageUrl ? (
             <img
-              src={book.coverImageUrl}
+              src={
+                book.coverImageUrl.startsWith("/images/covers/")
+                  ? `http://localhost:8080${book.coverImageUrl}`
+                  : book.coverImageUrl
+              }
               alt={book.title}
             />
           ) : (

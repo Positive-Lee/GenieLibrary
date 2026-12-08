@@ -19,7 +19,11 @@ function BookItem({id, title, author, content, coverImageUrl, recommend}) {
             >
               {coverImageUrl ? (
                 <img
-                  src={coverImageUrl}
+                  src={
+                          coverImageUrl?.startsWith("/images/covers/")
+                              ? `http://localhost:8080${coverImageUrl}`
+                              : coverImageUrl
+                      }
                   alt={title}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
