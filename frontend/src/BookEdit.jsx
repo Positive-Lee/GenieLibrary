@@ -372,8 +372,13 @@ function BookEdit() {
                         onDrop={handleDrop}>
                         {book.coverImageUrl ? (
                             <img
-                                src={book.coverImageUrl}
-                                alt="미리보기" />
+                                src={
+                                    book.coverImageUrl.startsWith("/images/covers/")
+                                        ? `http://localhost:8080${book.coverImageUrl}`
+                                        : book.coverImageUrl
+                                }
+                                alt="미리보기"
+                            />
                         ) : (
                             <p>이미지를 드래그하거나 클릭하세요.</p>
                         )}
