@@ -628,3 +628,439 @@
   outline: 2px solid var(--theme-primary, #603984);
   outline-offset: 2px;
 }
+
+
+/* ==========================================
+   도서 상세 페이지 레이아웃 개선
+   기존 CSS 맨 아래에 추가
+========================================== */
+
+/* 전체 너비 */
+.book-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 48px auto 80px;
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+
+/* 메인 상세 카드 */
+.book-content .book-detail {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  column-gap: 48px;
+  align-items: start;
+
+  padding: 40px;
+  border: 1px solid #eee8f2;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(50, 27, 65, 0.04);
+}
+
+/* 책 표지 - 왼쪽 */
+.book-content .book-cover {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+
+  width: 240px;
+  height: 360px;
+  max-width: 100%;
+  margin: 0;
+
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(35, 20, 48, 0.16);
+}
+
+/* 제목 - 표지 오른쪽 */
+.book-content .book-detail > h3 {
+  grid-column: 2;
+  margin: 8px 0 12px;
+
+  color: #30213b;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+/* 저자 및 장르 */
+.book-content .book-detail > p {
+  grid-column: 2;
+  margin: 0 0 14px;
+
+  color: #756b7c;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* 도서 소개 */
+.book-content .book-description {
+  grid-column: 1 / -1;
+  margin: 44px 0 0;
+  padding: 30px 34px;
+
+  background: #faf7fd;
+  border: 1px solid #eee6f4;
+  border-radius: 16px;
+}
+
+.book-content .book-description h4 {
+  margin: 0 0 18px;
+  color: #382149;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.book-content .book-description p {
+  margin: 0;
+  color: #62576b;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 추천 / 비추천 / 북마크 */
+.book-content .book-votes {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0 30px;
+}
+
+.book-content .book-votes button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 130px;
+  min-height: 46px;
+  padding: 12px 20px;
+
+  border: 1px solid #e5ddeb;
+  border-radius: 11px;
+  background: #fff;
+  color: #66566f;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.book-content .book-votes button:hover:not(:disabled) {
+  border-color: #bfa8d2;
+  background: #f2ebf8;
+  color: #603984;
+  transform: translateY(-2px);
+}
+
+/* 수정 / 삭제 */
+.book-content .book-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  margin: 0;
+  padding: 24px 0 0;
+  border-top: 1px solid #eee8f2;
+}
+
+.book-content .book-actions button {
+  min-width: 88px;
+  min-height: 42px;
+  padding: 10px 20px;
+
+  border: 1px solid #e5ddeb;
+  border-radius: 10px;
+  background: #fff;
+  color: #603984;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.book-content .book-actions button:first-child {
+  background: #f2ebf8;
+  color: #603984;
+}
+
+.book-content .book-actions button:nth-child(2) {
+  background: #fff2f5;
+  border-color: #f0dce3;
+  color: #ad3654;
+}
+
+.book-content .book-actions button:hover {
+  filter: brightness(0.97);
+  transform: translateY(-1px);
+}
+
+/* 리뷰 영역은 전체 너비 사용 */
+.book-content .book-detail > :last-child {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* ==========================================
+   반응형
+========================================== */
+
+@media (max-width: 700px) {
+  .book-content {
+    margin: 24px auto 60px;
+    padding: 0 16px;
+  }
+
+  .book-content .book-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 24px 20px;
+  }
+
+  .book-content .book-cover {
+    grid-column: 1;
+    grid-row: auto;
+    width: 200px;
+    height: 300px;
+    margin: 0 auto 28px;
+  }
+
+  .book-content .book-detail > h3,
+  .book-content .book-detail > p {
+    grid-column: 1;
+  }
+
+  .book-content .book-detail > h3 {
+    font-size: 26px;
+    margin-top: 0;
+  }
+
+  .book-content .book-description {
+    grid-column: 1;
+    margin-top: 28px;
+    padding: 24px 20px;
+  }
+
+  .book-content .book-votes {
+    grid-column: 1;
+    gap: 8px;
+  }
+
+  .book-content .book-votes button {
+    flex: 1 1 100px;
+    min-width: 0;
+    padding: 12px 10px;
+    font-size: 12px;
+  }
+
+  .book-content .book-actions {
+    grid-column: 1;
+  }
+
+  .book-content .book-detail > :last-child {
+    grid-column: 1;
+  }
+}
+
+/* =========================================
+   BookContent 최종 레이아웃
+========================================= */
+
+/* 전체 카드 */
+.book-content .book-detail {
+  display: block;
+  padding: 36px 40px;
+}
+
+/* 표지와 정보 가로 정렬 */
+.book-content .book-detail-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #eee8f2;
+}
+
+/* 책 표지 */
+.book-content .book-detail-hero .book-cover {
+  flex: 0 0 190px;
+  width: 190px;
+  height: 285px;
+  max-width: 100%;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(40, 23, 55, 0.13);
+}
+
+/* 오른쪽 정보 */
+.book-content .book-detail-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.book-content .book-detail-label {
+  margin-bottom: 14px;
+  color: #8c6da5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.book-content .book-detail-info h3 {
+  margin: 0 0 18px;
+  color: #30213b;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.8px;
+}
+
+.book-content .book-detail-author {
+  margin: 0 0 18px;
+  color: #716779;
+  font-size: 15px;
+}
+
+.book-content .book-detail-genre {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  background: #f2ebf8;
+  border-radius: 999px;
+  color: #603984;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.book-content .book-detail-divider {
+  width: 100%;
+  height: 1px;
+  margin: 24px 0 18px;
+  background: #eee8f2;
+}
+
+.book-content .book-detail-caption {
+  margin: 0;
+  color: #968a9d;
+  font-size: 13px;
+}
+
+/* 추천 / 비추천 / 북마크 */
+.book-content .book-votes {
+  display: flex;
+  gap: 12px;
+  margin: 26px 0;
+}
+
+.book-content .book-votes button {
+  flex: 1;
+  min-width: 0;
+  min-height: 54px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e5ddeb;
+  color: #62576b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.book-content .book-votes button.active {
+  background: #f0e7f7;
+  border-color: #bfa8d2;
+  color: #603984;
+}
+
+/* 책 소개 */
+.book-content .book-description {
+  margin: 28px 0;
+  padding: 30px 34px;
+  background: #faf8fc;
+  border: 1px solid #eee8f2;
+  border-radius: 16px;
+}
+
+/* 수정 / 삭제 */
+.book-content .book-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 24px 0;
+  border-top: 1px solid #eee8f2;
+}
+
+.book-content .book-actions button {
+  min-width: 88px;
+  min-height: 42px;
+  border-radius: 10px;
+}
+
+/* 리뷰 */
+.book-content .book-review-section {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid #eee8f2;
+}
+
+/* 리뷰 영역 중복 구분선 제거 */
+.book-content .book-review-section > :first-child {
+  margin-top: 0;
+}
+
+/* 모바일 */
+@media (max-width: 700px) {
+  .book-content .book-detail {
+    padding: 24px 20px;
+  }
+
+  .book-content .book-detail-hero {
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .book-content .book-detail-hero .book-cover {
+    flex: none;
+    width: 180px;
+    height: 270px;
+  }
+
+  .book-content .book-detail-info {
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .book-content .book-detail-info h3 {
+    font-size: 25px;
+  }
+
+  .book-content .book-votes {
+    gap: 8px;
+  }
+
+  .book-content .book-votes button {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .book-content .book-description {
+    padding: 24px 20px;
+  }
+}
