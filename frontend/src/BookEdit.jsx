@@ -1,7 +1,9 @@
 import './BookEdit.css';
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getBook, updateBook } from "../components/books";
+
+// [추가] AI 표지 관련 상수/함수 (BookForm과 같은 내용)
 
 const CHAT_API_URL = "https://api.openai.com/v1/chat/completions";
 const IMAGE_API_URL = "https://api.openai.com/v1/images/generations";
@@ -139,6 +141,9 @@ function BookEdit() {
     const [aiLoading, setAiLoading] = useState(false);
     const [aiError, setAiError] = useState("");
 
+    // [추가] 드래그 앤 드롭 칸 (BookForm과 같은 방식)
+    const [isDragging, setIsDragging] = useState(false);
+    const fileInputRef = useRef(null);
 
     // 기존 도서 정보 조회
     useEffect(() => {
@@ -169,7 +174,7 @@ function BookEdit() {
         setBook((prev) => ({ ...prev, [name]: value }));
     }
 
-    //이미지 파일  업로드
+    // 이미지 파일 업로드
     function handleImage(file) {
         if (!file) return;
 
@@ -182,26 +187,23 @@ function BookEdit() {
 
         reader.onload = () => {
             setBook(prev => ({ ...prev, coverImageUrl: reader.result }));
-            setSelectedIndex(null);
+            setSelectedIndex(null);   // [추가] AI 표지 선택 해제
         };
 
         reader.readAsDataURL(file);
     }
 
-    // 드래그
-    function handleDragOver(e) {
-        e.preventDefault();
-    }
-
     // 드롭
     function handleDrop(e) {
         e.preventDefault();
+        setIsDragging(false);
         handleImage(e.dataTransfer.files[0]);
     }
 
     // 파일 선택
     function handleFileChange(e) {
         handleImage(e.target.files[0]);
+        e.target.value = "";   // 같은 파일을 다시 골라도 동작하게
     }
 
     // [추가] 1단계: AI 태그 추천
@@ -353,7 +355,7 @@ function BookEdit() {
                     onChange={handleChange}
                     required>
                     <option value="">장르를 선택하세요</option>
-                    {GENRES.map(g => (
+                    {GENRES.map((g) => (
                         <option key={g} value={g}>{g}</option>
                     ))}
                 </select>
@@ -366,10 +368,8 @@ function BookEdit() {
                     rows={6} />
 
                 <div className="cover-preview">
-                    <label
-                        className='drop-zone'
-                        onDragOver={handleDragOver}
-                        onDrop={handleDrop}>
+                    {/*[수정]*/}
+                    <div style={{ display: "flex", gap: 20, width: "100%", alignItems: "stretch" }}>
                         {book.coverImageUrl ? (
                             <img
                                 src={
@@ -378,17 +378,40 @@ function BookEdit() {
                                         : book.coverImageUrl
                                 }
                                 alt="미리보기"
+                                style={{ flexShrink: 0 }}
                             />
                         ) : (
-                            <p>이미지를 드래그하거나 클릭하세요.</p>
+                            <p>표지가 없습니다.</p>
                         )}
 
-                        <input
-                            type='file'
-                            accept='image/*'
-                            onChange={handleFileChange}
-                            hidden />
-                    </label>
+                        <div
+                            className={`image-drop-zone ${isDragging ? "dragging" : ""}`}
+                            style={{ flex: 1 }}
+                            onDragOver={(e) => {
+                                e.preventDefault();
+                                setIsDragging(true);
+                            }}
+                            onDragLeave={(e) => {
+                                e.preventDefault();
+                                setIsDragging(false);
+                            }}
+                            onDrop={handleDrop}
+                            onClick={() => fileInputRef.current?.click()}
+                        >
+                            <input
+                                ref={fileInputRef}
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                onChange={handleFileChange}
+                                style={{ display: "none" }}
+                            />
+                            <div className="upload-placeholder">
+                                <p>📁 이미지를 여기에 드래그하세요.</p>
+                                <p>또는 클릭해서 파일을 선택하세요.</p>
+                                <small>JPG, PNG, WEBP</small>
+                            </div>
+                        </div>
+                    </div>
 
                     <input
                         name='coverImageUrl'
@@ -397,11 +420,13 @@ function BookEdit() {
                             : book.coverImageUrl ?? ""}
                         onChange={handleChange}
                         placeholder='이미지 URL을 입력하세요' />
+
                     {/* [추가] 원래 표지로 되돌리기 */}
                     {book.coverImageUrl !== originalCover && (
                         <button type="button" onClick={handleRestoreCover}>원래 표지로</button>
                     )}
                 </div>
+
                 {/* [추가] AI 표지 생성 (BookForm과 같은 흐름: 태그 추천 → 표지 생성 → 선택) */}
                 <div className="ai-cover">
                     <h3>AI 표지 다시 만들기</h3>
@@ -489,7 +514,8 @@ function BookEdit() {
                         ))}
                     </div>
                 </div>
-                <button type="submit">수정 완료</button>
+
+                <button type="submit" disabled={aiLoading}>수정 완료</button>
                 <button type="button" onClick={() => navigate(`/books/${id}`)}>취소</button>
             </form>
         </section>
