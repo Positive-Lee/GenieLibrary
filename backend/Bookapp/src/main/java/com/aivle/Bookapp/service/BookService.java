@@ -89,8 +89,8 @@ public class BookService {
         Book existing = findById(id);
         checkId(existing, userId);
         reviewRepository.deleteAll(reviewRepository.findByBook_Id(id));
-        reviewRecommendRepository.deleteAll(reviewRecommendRepository.findByBook_Id(id));
-        reviewNotRecommendRepository.deleteAll(reviewNotRecommendRepository.findByBook_Id(id));
+        reviewRecommendRepository.deleteAll(reviewRecommendRepository.findByReview_Book_Id(id));
+        reviewNotRecommendRepository.deleteAll(reviewNotRecommendRepository.findByReview_Book_Id(id));
         bookmarkRepository.deleteAll(bookmarkRepository.findByBook_Id(id));
         bookRecommendRepository.deleteAll(bookRecommendRepository.findByBook_Id(id));
         bookNotRecommendRepository.deleteAll(bookNotRecommendRepository.findByBook_Id(id));

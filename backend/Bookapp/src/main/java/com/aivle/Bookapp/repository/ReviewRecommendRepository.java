@@ -22,5 +22,5 @@ public interface ReviewRecommendRepository
 
     void deleteByReviewId(Long reviewId);
 
-    List<ReviewRecommend> findByBook_Id(Long bookId);
+    List<ReviewRecommend> findByReview_Book_Id(Long bookId);
 }
