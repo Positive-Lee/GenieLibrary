@@ -1131,3 +1131,331 @@ nav a[aria-current="page"] {
 .genie-card-back {
   border-radius: 12px;
 }
+
+/* =========================
+   14. 장르 및 정렬 필터 UI 개선
+========================= */
+
+.sort-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* 장르 선택 / 정렬 버튼 */
+.home-page select,
+.sort-select {
+  appearance: none;
+  -webkit-appearance: none;
+
+  min-width: 145px;
+  height: 44px;
+  padding: 0 36px 0 16px;
+
+  border: 1px solid #e2d7eb;
+  border-radius: 12px;
+
+  background-color: #ffffff;
+  color: #493653;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  outline: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23856b9b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+
+  box-shadow: 0 2px 6px rgb(96 57 132 / 4%);
+
+  transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+}
+
+/* 마우스를 올렸을 때 */
+.home-page select:hover,
+.sort-select:hover {
+  background-color: #f8f4fc;
+  border-color: #c4add7;
+}
+
+/* 버튼을 클릭했을 때 */
+.home-page select:focus,
+.sort-select:focus {
+  border-color: #a58abc;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgb(96 57 132 / 10%);
+}
+
+/* 기본 옵션 스타일 */
+.home-page select option,
+.sort-select option {
+  background-color: #ffffff;
+  color: #493653;
+  font-size: 13px;
+}
+
+/* =========================
+   15. 드롭다운 옵션 디자인
+   최신 브라우저 지원
+========================= */
+
+@supports (appearance: base-select) {
+
+  .home-page select,
+  .sort-select {
+    appearance: base-select;
+    background-image: none;
+    padding: 0 14px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* 펼쳐지는 메뉴 영역 */
+  .home-page select::picker(select),
+  .sort-select::picker(select) {
+    appearance: base-select;
+
+    margin-top: 7px;
+    padding: 6px;
+
+    border: 1px solid #e7ddee;
+    border-radius: 13px;
+
+    background: #ffffff;
+    color: #493653;
+
+    box-shadow:
+            0 8px 24px rgb(60 35 80 / 12%),
+            0 2px 6px rgb(60 35 80 / 4%);
+
+    max-height: 420px;
+    overflow-y: auto;
+  }
+
+  /* 개별 장르 옵션 */
+  .home-page select option,
+  .sort-select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-height: 36px;
+    padding: 9px 12px;
+    margin: 2px 0;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #55465f;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+            background-color 0.15s ease,
+            color 0.15s ease;
+  }
+
+  /* 옵션 호버 - 파란색 대신 연보라 */
+  .home-page select option:hover,
+  .sort-select option:hover,
+  .home-page select option:focus-visible,
+  .sort-select option:focus-visible {
+    background: #f5effa;
+    color: #603984;
+    outline: none;
+  }
+
+  /* 현재 선택된 장르 */
+  .home-page select option:checked,
+  .sort-select option:checked {
+    background: #eee4f6;
+    color: #603984;
+    font-weight: 700;
+  }
+
+  /* 선택된 옵션 체크 표시 */
+  .home-page select option::checkmark,
+  .sort-select option::checkmark {
+    content: "✓";
+    order: 1;
+    margin-left: auto;
+
+    color: #8057a1;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* 드롭다운 화살표 */
+  .home-page select::picker-icon,
+  .sort-select::picker-icon {
+    color: #9274aa;
+    font-size: 12px;
+    transition: rotate 0.2s ease;
+  }
+
+  /* 메뉴가 열렸을 때 화살표 회전 */
+  .home-page select:open::picker-icon,
+  .sort-select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .home-page select:open,
+  .sort-select:open {
+    border-color: #ad92c4;
+    background: #faf7fd;
+  }
+}
+
+/* =========================
+   16. 공통 버튼 UI 개선
+========================= */
+
+/* 검색 버튼 */
+.search-button {
+  min-height: 38px;
+  padding: 0 20px;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+          135deg,
+          #8055a3,
+          #603984
+  );
+
+  color: #ffffff;
+  font-weight: 600;
+
+  box-shadow: 0 3px 8px rgb(96 57 132 / 15%);
+
+  transition:
+          transform 0.15s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+}
+
+.search-button:hover {
+  background: linear-gradient(
+          135deg,
+          #9065b2,
+          #704593
+  );
+
+  box-shadow: 0 5px 12px rgb(96 57 132 / 22%);
+  transform: translateY(-1px);
+}
+
+.search-button:active {
+  transform: scale(0.97);
+}
+
+/* 로그인 / 로그아웃 버튼 */
+.library-header a[href="/login"],
+.library-header .header-auth button.header-login {
+  min-height: 38px;
+  padding: 0 16px;
+
+  border: 1px solid #e4d7ee;
+  border-radius: 10px;
+
+  background: #f8f3fc;
+  color: #603984;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+.library-header a[href="/login"]:hover,
+.library-header .header-auth button.header-login:hover {
+  background: #eee3f6;
+  border-color: #c8b0da;
+  box-shadow: 0 3px 8px rgb(96 57 132 / 8%);
+}
+
+.library-header a[href="/login"]:active,
+.library-header .header-auth button.header-login:active {
+  transform: scale(0.97);
+}
+
+/* 검색 입력창 */
+.search-input {
+  border-radius: 12px;
+  border: 1px solid #e4dbea;
+  background: #faf8fc;
+}
+
+.search-input:hover {
+  border-color: #cbb8db;
+}
+
+.search-input:focus {
+  background: #ffffff;
+  border-color: #a58abc;
+  box-shadow: 0 0 0 3px rgb(96 57 132 / 8%);
+}
+
+/* =========================
+   17. 모바일 반응형
+========================= */
+
+@media (max-width: 600px) {
+
+  .home-top {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .sort-container {
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .home-page select,
+  .sort-select {
+    min-width: 110px;
+    height: 38px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .search-button {
+    min-height: 36px;
+    padding: 0 12px;
+  }
+
+  .library-header a[href="/login"],
+  .library-header .header-auth button.header-login {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+/* 모션 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .search-button,
+  .search-input,
+  .home-page select,
+  .sort-select,
+  .library-header .header-login {
+    transition: none;
+  }
+}
