@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { updateUser, deleteUser, uploadProfileImage, deleteProfileImage, getCurrentUser } from "../components/auth";
 import { getBookmarks, deleteBookmark } from "../components/bookmark";
 import { Link } from "react-router-dom";
+import { getBooks } from "../components/books";
 
 function MyPage({ user, onUpdate, onLogout }) {
     const [form, setForm] = useState({
@@ -14,6 +15,8 @@ function MyPage({ user, onUpdate, onLogout }) {
     });
 
     const [bookmarks, setBookmarks] = useState([]);
+    const [myBooks, setMyBooks] = useState(true);
+    const [myBooksLoading, setMyBooksLoading] = useState(true);
     const [bookmarksLoading, setBookmarksLoading] = useState(true);
     const [bookmarkError, setBookmarkError] = useState("");
     const [error, setError] = useState("");
@@ -239,6 +242,25 @@ function MyPage({ user, onUpdate, onLogout }) {
             setBookmarkError(err.message);
         }
     }
+
+    // 등록한 도서 목록
+    useEffect(() => {
+        async function fetchMyBooks() {
+            try {
+                setMyBooksLoading(true);
+
+                const data = await getBooks();
+
+                setMyBooks(data.filter(book => book.user?.id === user.id));
+            } catch (error) {
+                setError(error.message);
+            } finally {
+                setMyBooksLoading(false);
+            }
+        }
+
+        fetchMyBooks();
+    }, [user.id]);
 
     return (
         <div className="mypage">
@@ -579,6 +601,24 @@ function MyPage({ user, onUpdate, onLogout }) {
                         </div>
                     )}
 
+                </section>
+                <section className="my-books">
+                    <h2>내가 등록한 도서 ({myBooks.length})</h2>
+
+                    {myBooksLoading ? (
+                        <p>도서를 불러오는 중...</p>
+                        ) : myBooks.length === 0 ? (
+                            <p>등록한 도서가 없습니다.</p>
+                        ) : (
+                            myBooks.map(book => (
+                                <div className="my-book-item" key={book.id}>
+                                    <Link to={`/books/${book.id}`}>{book.title}</Link>
+                                    <span>{book.genre || "미분류"}</span>
+                                    <span>👍 {book.recommend ?? 0}</span>
+                                    <Link to={`/books/${book.id}/edit`}>수정</Link>
+                                </div>
+                            ))
+                        )}
                 </section>
 
             </div>

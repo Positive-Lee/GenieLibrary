@@ -703,3 +703,99 @@
     .mypage .mypage-avatar { width: 62px; height: 62px; }
     .mypage .mypage-camera-btn { width: 28px; height: 28px; }
 }
+/* ========================================
+   내가 등록한 도서 목록
+   ======================================== */
+
+.mypage .my-books {
+    min-width: 0;
+    margin-top: 24px;
+    padding: 26px;
+    border: 1px solid var(--mp-border);
+    border-radius: 18px;
+    background: linear-gradient(
+        160deg,
+        #fcf9fe 0%,
+        #fff 150px
+    );
+    box-shadow: 0 4px 20px rgba(56, 32, 72, 0.035);
+}
+
+.mypage .my-books h2 {
+    margin: 0 0 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eee7f2;
+    color: var(--mp-text);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.mypage .my-book-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    padding: 16px;
+    border: 1px solid #eee6f2;
+    border-radius: 12px;
+    background: #fff;
+    transition: background-color 0.18s ease,
+                border-color 0.18s ease;
+}
+
+.mypage .my-book-item:hover {
+    border-color: #ddcce8;
+    background: #fcf9fe;
+}
+
+.mypage .my-book-item a:first-child {
+    color: var(--mp-text);
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.mypage .my-book-item a:first-child:hover {
+    color: var(--mp-primary);
+    text-decoration: underline;
+}
+
+.mypage .my-book-item span {
+    color: var(--mp-muted);
+    font-size: 12px;
+}
+
+.mypage .my-book-item a:last-child {
+    padding: 7px 12px;
+    border: 1px solid #e9dfef;
+    border-radius: 7px;
+    background: #f8f3fb;
+    color: var(--mp-primary);
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.mypage .my-book-item a:last-child:hover {
+    background: #eee5f5;
+}
+
+.mypage .my-books > p {
+    padding: 40px 10px;
+    color: var(--mp-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .mypage .my-books {
+        padding: 20px;
+    }
+
+    .mypage .my-book-item {
+        gap: 8px;
+        padding: 12px;
+    }
+}
