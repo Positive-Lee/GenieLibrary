@@ -1,194 +1,1033 @@
-
 /* =========================
-   도서 수정 페이지
+   1. 도서 수정 페이지
 ========================= */
 
 .book-edit {
-  width: 100%;
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 32px;
+  --edit-primary: #603984;
+  --edit-primary-hover: #4e2d6c;
+  --edit-text: #321b41;
+  --edit-muted: #82758d;
+  --edit-border: #e9e0ef;
+  --edit-tint: #f2ebf8;
+
+  box-sizing: border-box;
+  width: min(840px, calc(100% - 32px));
+  margin: 40px auto 64px;
+  padding: 0;
+
+  color: var(--edit-text);
+  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+}
+
+.book-edit *,
+.book-edit *::before,
+.book-edit *::after {
   box-sizing: border-box;
 }
 
 /* 페이지 제목 */
 .book-edit h2 {
-  margin: 0 0 28px;
-  font-size: 28px;
+  margin: 0 0 24px;
+
+  font-size: 26px;
   font-weight: 700;
-  color: #111111;
+  letter-spacing: -0.8px;
+  color: var(--edit-text);
 }
 
-/* 수정 폼 */
+/* =========================
+   2. 수정 폼
+========================= */
+
 .book-edit form {
   display: flex;
   flex-direction: column;
   gap: 20px;
 
-  padding: 32px;
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
-  background: #ffffff;
-}
-
-/* 제목 / 저자 입력창 */
-.book-edit input,
-.book-edit textarea {
-  display: block;
   width: 100%;
-  padding: 14px 16px;
-  box-sizing: border-box;
+  min-width: 0;
+  padding: 32px;
 
-  border: 1px solid #dddddd;
-  border-radius: 8px;
+  border: 1px solid var(--edit-border);
+  border-radius: 20px;
+
   background: #ffffff;
-  color: #111111;
-
-  font-family: inherit;
-  font-size: 14px;
-  outline: none;
+  box-shadow: 0 4px 24px rgb(96 57 132 / 4%);
 }
 
-/* 입력창 포커스 */
-.book-edit input:focus,
-.book-edit textarea:focus {
-  border-color: #777777;
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+.book-edit label {
+  color: #54425f;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-/* 줄거리 입력창 */
-.book-edit textarea {
-  min-height: 160px;
-  resize: vertical;
-  line-height: 1.7;
+.book-edit h3 {
+  margin: 0 0 20px;
+
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--edit-text);
+}
+
+.book-edit h4 {
+  margin: 0 0 12px;
+
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--edit-text);
 }
 
 /* =========================
-   책 표지 미리보기
+   3. 공통 입력창
+========================= */
+
+.book-edit input:not([type="file"]),
+.book-edit textarea,
+.book-edit select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 14px 18px;
+
+  border: 1px solid #cfc4d8;
+  border-radius: 12px;
+
+  background-color: #ffffff;
+  color: var(--edit-text);
+
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+
+  outline: none;
+
+  transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease,
+          background-color 0.2s ease;
+}
+
+.book-edit input:not([type="file"]),
+.book-edit select {
+  min-height: 50px;
+}
+
+/* Placeholder */
+.book-edit input::placeholder,
+.book-edit textarea::placeholder {
+  color: #9b91a3;
+}
+
+/* 입력창 호버 */
+.book-edit input:not([type="file"]):hover,
+.book-edit textarea:hover,
+.book-edit select:hover {
+  border-color: #bfa8d2;
+}
+
+/* 입력창 포커스 */
+.book-edit :is(input, textarea, select):focus {
+  border-color: var(--edit-primary);
+  box-shadow: 0 0 0 3px rgb(96 57 132 / 10%);
+}
+
+/* 읽기 전용 */
+.book-edit input[readonly] {
+  background: #faf8fc;
+  color: var(--edit-muted);
+  font-size: 12px;
+}
+
+/* 줄거리 */
+.book-edit textarea {
+  min-height: 170px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+/* =========================
+   4. 장르 / AI 옵션 선택창
+========================= */
+
+.book-edit select {
+  appearance: none;
+  -webkit-appearance: none;
+
+  padding-right: 38px;
+
+  cursor: pointer;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23856b9b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+}
+
+.book-edit select option {
+  background: #ffffff;
+  color: #493653;
+}
+
+/* 최신 브라우저 드롭다운 */
+@supports (appearance: base-select) {
+
+  .book-edit select {
+    appearance: base-select;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    padding: 14px 18px;
+
+    background-image: none;
+  }
+
+  .book-edit select::picker(select) {
+    appearance: base-select;
+
+    margin-top: 6px;
+    padding: 6px;
+
+    border: 1px solid #e4d8ed;
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow: 0 8px 24px rgb(96 57 132 / 12%);
+
+    max-height: 360px;
+    overflow-y: auto;
+  }
+
+  .book-edit select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 12px;
+    margin: 2px 0;
+
+    border-radius: 8px;
+
+    background: transparent;
+    color: #54425f;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+  }
+
+  .book-edit select option:hover,
+  .book-edit select option:focus-visible {
+    background: #f5effa;
+    color: #603984;
+  }
+
+  .book-edit select option:checked {
+    background: #eee4f6;
+    color: #603984;
+    font-weight: 700;
+  }
+
+  .book-edit select option::checkmark {
+    content: "✓";
+    order: 1;
+    margin-left: auto;
+
+    color: #8055a3;
+  }
+
+  .book-edit select::picker-icon {
+    color: #9274aa;
+    font-size: 12px;
+    transition: rotate 0.2s ease;
+  }
+
+  .book-edit select:open::picker-icon {
+    rotate: 180deg;
+  }
+}
+
+/* =========================
+   5. 표지 이미지 미리보기
 ========================= */
 
 .book-edit .cover-preview {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+
   gap: 16px;
+  min-width: 0;
 }
 
 .book-edit .cover-preview img {
   display: block;
+
   width: 180px;
-  height: 240px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+
   object-fit: cover;
 
-  background: #f2f2f2;
-  border: 1px solid #eeeeee;
-  border-radius: 8px;
+  border: 1px solid var(--edit-border);
+  border-radius: 12px;
+
+  background: #faf8fc;
+
+  box-shadow: 0 4px 14px rgb(96 57 132 / 8%);
 }
 
 /* =========================
-   수정 완료 / 취소 버튼
+   6. 이미지 업로드
 ========================= */
 
-.book-edit form > button {
-  padding: 12px 24px;
-  border: none;
-  border-radius: 6px;
+.book-edit .image-upload-section {
+  min-width: 0;
+  padding: 24px;
 
-  font-size: 14px;
-  font-weight: 600;
+  border: 1px solid var(--edit-border);
+  border-radius: 16px;
+
+  background: #ffffff;
+}
+
+.book-edit :is(
+    .image-drop-zone,
+    .image-dropzone,
+    .drop-zone,
+    .dropzone,
+    .drop-area,
+    .upload-zone,
+    .upload-dropzone,
+    .cover-dropzone
+) {
+  min-width: 0;
+  min-height: 180px;
+  padding: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1.5px dashed #cdb9dd;
+  border-radius: 12px;
+
+  background: #faf8fc;
+  color: #806b91;
+
+  text-align: center;
   cursor: pointer;
 
-  transition: background-color 0.2s ease;
+  transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease;
 }
 
-/* 수정 완료 */
-.book-edit form > button[type="submit"] {
-  background: #111111;
-  color: #ffffff;
+.book-edit :is(
+    .image-drop-zone,
+    .image-dropzone,
+    .drop-zone,
+    .dropzone,
+    .drop-area,
+    .upload-zone,
+    .upload-dropzone,
+    .cover-dropzone
+):is(:hover, .dragging) {
+  border-color: var(--edit-primary);
+  background: #f2ebf8;
 }
 
-.book-edit form > button[type="submit"]:hover {
-  background: #444444;
+.book-edit .upload-placeholder {
+  text-align: center;
+  color: var(--edit-muted);
 }
 
-/* 취소 */
-.book-edit form > button[type="button"] {
-  background: #eeeeee;
-  color: #111111;
+.book-edit .upload-placeholder p {
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-.book-edit form > button[type="button"]:hover {
-  background: #dddddd;
+.book-edit .upload-placeholder p:first-child {
+  color: var(--edit-text);
+  font-weight: 600;
+}
+
+.book-edit .upload-placeholder small {
+  display: block;
+  margin-top: 12px;
+
+  font-size: 11px;
+  color: #9b91a3;
+}
+
+.book-edit .uploaded-preview {
+  padding: 16px;
+  text-align: center;
+}
+
+.book-edit .uploaded-preview img {
+  display: block;
+
+  max-width: 180px;
+  max-height: 250px;
+  width: auto;
+  height: auto;
+
+  margin: 0 auto 12px;
+
+  object-fit: contain;
+  border-radius: 10px;
 }
 
 /* =========================
-   모바일
+   7. 공통 버튼
 ========================= */
 
-@media (max-width: 600px) {
-  .book-edit {
-    margin: 20px auto;
-    padding: 16px;
-  }
+.book-edit button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-  .book-edit h2 {
-    font-size: 24px;
-  }
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
 
-  .book-edit form {
-    padding: 20px;
-    gap: 16px;
-  }
+  padding: 12px 24px;
 
-  .book-edit .cover-preview img {
-    width: 140px;
-    height: 190px;
-  }
+  border: none;
+  border-radius: 10px;
+
+  background: var(--edit-tint);
+  color: var(--edit-primary);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  cursor: pointer;
+
+  transition:
+          background-color 0.2s ease,
+          box-shadow 0.2s ease,
+          transform 0.15s ease;
 }
 
-/* 도서 수정 페이지 · Genie Library 보라색 테마 */
-.book-edit h2,
-.book-edit :is(input, textarea) {
-  color: var(--theme-text, #321b41);
-}
-
-.book-edit form {
-  border-color: var(--theme-border, #e9e0ef);
-}
-
-.book-edit :is(input, textarea) {
-  border-color: #cfc4d8;
-}
-
-.book-edit :is(input, textarea):focus {
-  border-color: var(--theme-primary, #603984);
-  box-shadow: 0 0 0 3px rgb(96 57 132 / 14%);
-}
-
-.book-edit .cover-preview img {
-  background: var(--theme-surface-tint, #f2ebf8);
-  border-color: var(--theme-border, #e9e0ef);
-}
-
-.book-edit form > button[type="submit"] {
-  background: var(--theme-primary, #603984);
-  color: #fff;
-}
-
-.book-edit form > button[type="submit"]:hover {
-  background: var(--theme-primary-hover, #4e2d6c);
-}
-
-.book-edit form > button[type="button"] {
-  background: var(--theme-surface-tint, #f2ebf8);
-  color: var(--theme-primary, #603984);
-}
-
-.book-edit form > button[type="button"]:hover {
+.book-edit button:hover:not(:disabled) {
   background: #e9ddf3;
 }
 
-.book-edit form > button:focus-visible {
-  outline: 2px solid var(--theme-primary, #603984);
+.book-edit button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.book-edit button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.book-edit button:focus-visible {
+  outline: 2px solid var(--edit-primary);
   outline-offset: 3px;
+}
+
+/* =========================
+   8. AI 표지 다시 만들기
+========================= */
+
+.book-edit :is(
+    .ai-cover,
+    .ai-cover-section,
+    .ai-cover-panel,
+    .ai-cover-box,
+    .ai-section,
+    .ai-generator,
+    .ai-image-generator
+) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin-top: 12px;
+  padding: 28px;
+
+  border: 1px solid var(--edit-border);
+  border-radius: 18px;
+
+  background: #ffffff;
+}
+
+/* AI 표지 생성 제목 */
+.book-edit .ai-cover h3 {
+  margin: 0 0 8px;
+
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+
+  color: var(--edit-text);
+}
+
+/* 불필요한 내부 여백 제거 */
+.book-edit .ai-cover > div {
+  min-width: 0;
+  margin: 0;
+}
+
+/* API Key */
+.book-edit .ai-cover input[type="password"] {
+  width: 100%;
+  min-height: 50px;
+
+  background: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+/* 품질 및 이미지 크기 옵션 */
+.book-edit .ai-cover select {
+  display: flex;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+
+  margin: 0 0 20px;
+
+  font-size: 14px;
+}
+
+/* 마지막 선택창 하단 간격 */
+.book-edit .ai-cover select:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================
+   9. 태그 추천 버튼
+========================= */
+
+/* 추천 버튼을 포함한 영역 */
+.book-edit .ai-cover > div:has(> button):not(
+    .tag-box,
+    .tag-add,
+    .tag-list
+):not(:has(.tag-box)) {
+  text-align: center;
+}
+
+/* 일반 추천 버튼 */
+.book-edit .ai-cover button:not(
+    .tag-chip button,
+    .tag-add button,
+    .tag-generate-btn
+) {
+  min-width: 150px;
+  min-height: 46px;
+
+  padding: 12px 28px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: var(--edit-primary);
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 태그 추천 버튼 중앙 정렬 */
+.book-edit .ai-cover > button:not(.tag-generate-btn),
+.book-edit .ai-cover > div > button:not(
+    .tag-generate-btn
+) {
+  display: flex;
+
+  width: fit-content;
+  margin: 0 auto;
+}
+
+/* 추천 버튼 호버 */
+.book-edit .ai-cover button:not(
+    .tag-chip button,
+    .tag-add button
+):hover:not(:disabled) {
+  background: var(--edit-primary-hover);
+}
+
+/* =========================
+   10. AI 추천 표지 키워드 카드
+   BookForm 디자인과 통일
+========================= */
+
+.book-edit .tag-box {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 16px 0 0;
+  padding: 32px;
+
+  border: 1px solid #e9e0ef;
+  border-radius: 18px;
+
+  background: #faf7fd;
+}
+
+/* 키워드 카드 제목 영역 */
+.book-edit .tag-box-header {
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+/* AI 추천 표지 키워드 제목 */
+.book-edit .tag-box-header strong {
+  display: block;
+
+  margin: 0 0 12px;
+
+  font-size: 18px;
+  font-weight: 700;
+  color: #382149;
+
+  text-align: center;
+}
+
+/* 설명 문구 */
+.book-edit .tag-box-header p {
+  margin: 0;
+
+  color: #82758d;
+
+  font-size: 14px;
+  line-height: 1.8;
+
+  text-align: center;
+}
+
+/* =========================
+   11. 추천 키워드 태그 목록
+========================= */
+
+.book-edit .tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 12px;
+
+  width: 100%;
+  margin: 0 0 32px;
+}
+
+/* 개별 키워드 */
+.book-edit .tag-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: auto;
+  max-width: 100%;
+  min-height: 40px;
+
+  margin: 0;
+  padding: 8px 12px 8px 16px;
+
+  border: 1px solid #e4d5ee;
+  border-radius: 999px;
+
+  background: #f0e8f7;
+  color: #603984;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   12. 키워드 삭제 X 버튼
+========================= */
+
+.book-edit .tag-chip button,
+.book-edit .ai-cover .tag-chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 22px;
+
+  width: 22px;
+  min-width: 22px;
+  max-width: 22px;
+
+  height: 22px;
+  min-height: 22px;
+  max-height: 22px;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #9279a8;
+
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+
+  box-shadow: none;
+  transform: none;
+
+  cursor: pointer;
+}
+
+.book-edit .tag-chip button:hover:not(:disabled),
+.book-edit .ai-cover .tag-chip button:hover:not(:disabled) {
+  background: #dfcfea;
+  color: #4e2d6c;
+
+  box-shadow: none;
+  transform: none;
+}
+
+/* =========================
+   13. 키워드 추가
+========================= */
+
+.book-edit .tag-add {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+
+  gap: 12px;
+
+  width: 100%;
+  margin: 0 0 28px;
+}
+
+/* 키워드 입력창 */
+.book-edit .tag-add input {
+  flex: 1 1 0;
+
+  width: 0;
+  min-width: 0;
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 16px;
+
+  border: 1px solid #cfc4d8;
+  border-radius: 12px;
+
+  background: #ffffff;
+  color: var(--edit-text);
+
+  font-size: 14px;
+}
+
+/* 추가 버튼 */
+.book-edit .tag-add button,
+.book-edit .ai-cover .tag-add button {
+  flex: 0 0 auto;
+
+  width: auto;
+  min-width: 88px;
+  min-height: 48px;
+
+  margin: 0;
+  padding: 12px 20px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: #eee5f5;
+  color: #603984;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  box-shadow: none;
+}
+
+.book-edit .tag-add button:hover:not(:disabled),
+.book-edit .ai-cover .tag-add button:hover:not(:disabled) {
+  background: #e3d5ee;
+}
+
+/* =========================
+   14. 이 키워드로 표지 만들기
+========================= */
+
+.book-edit .tag-generate-btn,
+.book-edit .ai-cover .tag-generate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 52px;
+
+  margin: 4px 0 0;
+  padding: 14px 24px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #603984;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  box-shadow: none;
+}
+
+.book-edit .tag-generate-btn:hover:not(:disabled),
+.book-edit .ai-cover .tag-generate-btn:hover:not(:disabled) {
+  background: #4e2d6c;
+}
+
+/* =========================
+   15. AI 생성 이미지 후보
+========================= */
+
+.book-edit .ai-cover img {
+  max-width: 100%;
+  border-radius: 10px;
+
+  box-shadow: 0 4px 14px rgb(96 57 132 / 10%);
+  transition: transform 0.2s ease;
+}
+
+.book-edit .ai-cover img:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================
+   16. 수정 완료 버튼
+========================= */
+
+.book-edit form > button[type="submit"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 48px;
+
+  padding: 14px 24px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #603984;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.book-edit form > button[type="submit"]:hover:not(:disabled) {
+  background: #4e2d6c;
+}
+
+/* =========================
+   17. 취소 버튼
+========================= */
+
+.book-edit form > button[type="button"] {
+  width: 100%;
+  min-height: 46px;
+
+  padding: 12px 24px;
+
+  border: 1px solid var(--edit-border);
+  border-radius: 12px;
+
+  background: #f2ebf8;
+  color: #603984;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.book-edit form > button[type="button"]:hover:not(:disabled) {
+  background: #e9ddf3;
+}
+
+/* =========================
+   18. 스크롤바
+========================= */
+
+.book-edit textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.book-edit textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.book-edit textarea::-webkit-scrollbar-thumb {
+  background: #ded0e9;
+  border-radius: 10px;
+}
+
+/* =========================
+   19. 태블릿 반응형
+========================= */
+
+@media (max-width: 900px) {
+
+  .book-edit {
+    width: calc(100% - 40px);
+    margin: 32px auto 48px;
+  }
+
+  .book-edit form {
+    padding: 24px;
+  }
+
+  .book-edit .tag-box {
+    padding: 24px;
+  }
+}
+
+/* =========================
+   20. 모바일 반응형
+========================= */
+
+@media (max-width: 600px) {
+
+  .book-edit {
+    width: calc(100% - 24px);
+    margin: 24px auto 40px;
+  }
+
+  .book-edit h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+  }
+
+  .book-edit form {
+    padding: 18px;
+    gap: 16px;
+    border-radius: 16px;
+  }
+
+  .book-edit input:not([type="file"]),
+  .book-edit textarea,
+  .book-edit select {
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .book-edit input:not([type="file"]),
+  .book-edit select {
+    min-height: 44px;
+  }
+
+  .book-edit textarea {
+    min-height: 140px;
+  }
+
+  .book-edit .cover-preview img {
+    width: 130px;
+  }
+
+  .book-edit :is(
+        .ai-cover,
+        .ai-cover-section,
+        .ai-cover-panel,
+        .ai-cover-box,
+        .ai-section,
+        .ai-generator,
+        .ai-image-generator
+    ) {
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .book-edit .ai-cover h3 {
+    font-size: 18px;
+  }
+
+  .book-edit .tag-box {
+    padding: 24px 16px;
+    margin-top: 12px;
+  }
+
+  .book-edit .tag-box-header {
+    margin-bottom: 24px;
+  }
+
+  .book-edit .tag-box-header strong {
+    font-size: 16px;
+  }
+
+  .book-edit .tag-box-header p {
+    font-size: 12px;
+  }
+
+  .book-edit .tag-list {
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .book-edit .tag-chip {
+    min-height: 36px;
+    padding: 6px 10px 6px 12px;
+
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .book-edit .tag-add {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .book-edit .tag-add button,
+  .book-edit .ai-cover .tag-add button {
+    min-width: 68px;
+    padding: 10px 14px;
+  }
+
+  .book-edit .tag-generate-btn {
+    min-height: 48px;
+    font-size: 13px;
+  }
+}
+
+/* =========================
+   21. 접근성
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .book-edit *,
+  .book-edit *::before,
+  .book-edit *::after {
+    transition: none;
+    animation: none;
+  }
 }
