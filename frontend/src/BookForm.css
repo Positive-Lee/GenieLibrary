@@ -387,3 +387,266 @@
   outline: 2px solid var(--theme-primary, #603984);
   outline-offset: 3px;
 }
+
+
+/* =================================
+   BookForm - Spacious Purple UI
+================================= */
+
+/* 전체 페이지 */
+.book-form {
+  max-width: 960px;
+  margin: 56px auto 80px;
+  padding: 40px 48px 72px;
+}
+
+/* 각 입력 영역 */
+.book-form > div {
+  margin-bottom: 26px;
+}
+
+/* 입력창 */
+.book-form input:not([type="file"]),
+.book-form textarea,
+.book-form select {
+  min-height: 50px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+/* 이미지 업로드 */
+.book-form .image-upload-section {
+  margin-top: 48px;
+  padding: 36px;
+  border-radius: 18px;
+}
+
+/* AI 표지 생성 전체 카드 */
+.book-form .ai-cover {
+  margin-top: 48px;
+  padding: 40px;
+  border: 1px solid #e9e0ef;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 6px 28px rgba(96, 57, 132, 0.04);
+}
+
+/* AI 표지 제목 */
+.book-form .ai-cover h3 {
+  margin: 0 0 30px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* 옵션 입력 간격 */
+.book-form .ai-cover > div {
+  margin-bottom: 20px;
+}
+
+/* 태그 추천 버튼 영역 */
+.book-form .ai-cover > div > button {
+  min-height: 46px;
+  padding: 12px 24px;
+}
+
+/* =================================
+   추천 키워드 카드
+================================= */
+
+.book-form .tag-box {
+  margin-top: 36px;
+  padding: 32px;
+  border: 1px solid #e9e0ef;
+  border-radius: 18px;
+  background: #faf7fd;
+}
+
+/* 제목 + 설명 */
+.book-form .tag-box-header {
+  margin-bottom: 28px;
+}
+
+.book-form .tag-box-header strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: #382149;
+}
+
+.book-form .tag-box-header p {
+  margin: 0;
+  color: #82758d;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =================================
+   키워드 태그
+================================= */
+
+.book-form .tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  margin: 0 0 32px;
+}
+
+/* 개별 키워드 */
+.book-form .tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  width: auto;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 12px 8px 16px;
+
+  background: #f0e8f7;
+  border: 1px solid #e4d5ee;
+  border-radius: 999px;
+
+  color: #603984;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 삭제 버튼 */
+.book-form .ai-cover .tag-chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #9279a8;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.book-form .ai-cover .tag-chip button:hover:not(:disabled) {
+  background: #dfcfea;
+  color: #4e2d6c;
+}
+
+/* =================================
+   키워드 추가
+================================= */
+
+.book-form .tag-add {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.book-form .tag-add input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 16px;
+}
+
+.book-form .ai-cover .tag-add button {
+  flex: 0 0 auto;
+  min-width: 88px;
+  min-height: 48px;
+  padding: 12px 20px;
+
+  background: #eee5f5;
+  color: #603984;
+  border-radius: 11px;
+}
+
+/* =================================
+   표지 생성 버튼
+================================= */
+
+.book-form .ai-cover .tag-generate-btn {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 24px;
+  margin-top: 4px;
+
+  border-radius: 12px;
+  background: #603984;
+  color: #fff;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 등록 / 취소 */
+.book-form > div:last-child {
+  gap: 16px;
+  margin-top: 44px;
+}
+
+.book-form > div:last-child button {
+  min-height: 48px;
+  min-width: 132px;
+  border-radius: 12px;
+}
+
+/* =================================
+   모바일
+================================= */
+
+@media (max-width: 600px) {
+  .book-form {
+    margin: 24px auto 48px;
+    padding: 24px 16px 48px;
+  }
+
+  .book-form .image-upload-section,
+  .book-form .ai-cover {
+    margin-top: 32px;
+    padding: 24px 18px;
+  }
+
+  .book-form .tag-box {
+    margin-top: 28px;
+    padding: 24px 18px;
+  }
+
+  .book-form .tag-box-header {
+    margin-bottom: 24px;
+  }
+
+  .book-form .tag-list {
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .book-form .tag-add {
+    gap: 10px;
+  }
+
+  .book-form .ai-cover .tag-add button {
+    min-width: 68px;
+    padding: 10px 14px;
+  }
+
+  .book-form > div:last-child {
+    gap: 12px;
+  }
+}
