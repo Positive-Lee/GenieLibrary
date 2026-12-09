@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getBook, updateBook} from "../components/books";
 
+const GENRES = ["소설", "동화", "호러", "SF", "판타지", "추리", "로맨스", "에세이", "교육", "기타"];
 function BookEdit() {
     const {id} = useParams();
     const navigate = useNavigate();
@@ -81,6 +82,7 @@ function BookEdit() {
             await updateBook(id, {
                 title: book.title,
                 author: book.author,
+                genre: book.genre,
                 content: book.content,
                 coverImageUrl: book.coverImageUrl,
                 updatedAt: new Date().toISOString()
@@ -120,6 +122,17 @@ function BookEdit() {
                 placeholder="저자"
                 required
                 />
+
+                <select
+                name='genre'
+                value={book.genre ?? ""}
+                onChange={handleChange}
+                required>
+                    <option value="">장르를 선택하세요</option>
+                    {GENRES.map(g => (
+                        <option key={g} value={g}>{g}</option>
+                    ))}
+                </select>
 
                 <textarea
                 name="content"
